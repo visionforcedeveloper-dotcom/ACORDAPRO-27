@@ -1567,6 +1567,10 @@ class AcordaProAlarmModule: NSObject {
 
     // ── unPendingToList ──────────────────────────────────────────────────────
     private func unPendingToList(_ requests: [UNNotificationRequest]) -> [[String: Any]] {
+        return AcordaProAlarmModule.unPendingToListStatic(requests)
+    }
+
+    static func unPendingToListStatic(_ requests: [UNNotificationRequest]) -> [[String: Any]] {
         return requests.compactMap { req -> [String: Any]? in
             guard let alarmId = req.content.userInfo["alarmId"] as? String else { return nil }
             return ["alarmId": alarmId, "identifier": req.identifier]
