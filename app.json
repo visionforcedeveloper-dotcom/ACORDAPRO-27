@@ -2,7 +2,7 @@
   "expo": {
     "name": "AcordaPro",
     "slug": "despertapro",
-    "version": "4.6.0",
+    "version": "4.7.0",
     "orientation": "portrait",
     "icon": "./assets/logo-acordapro.png",
     "userInterfaceStyle": "dark",
@@ -32,7 +32,7 @@
         "NSCameraUsageDescription": "Precisamos da câmera para a missão de foto.",
         "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para mostrar o clima da sua cidade."
       },
-      "buildNumber": "227"
+      "buildNumber": "228"
     },
     "android": {
       "adaptiveIcon": {
@@ -40,7 +40,7 @@
         "backgroundColor": "#080c14"
       },
       "package": "com.acordapro.app",
-      "versionCode": 105,
+      "versionCode": 106,
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
