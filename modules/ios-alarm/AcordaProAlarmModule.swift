@@ -1492,5 +1492,96 @@ class AcordaProAlarmModule: NSObject {
             }
         }
     }
+
+    // ── akCancel ─────────────────────────────────────────────────────────────
+    @available(iOS 26.0, *)
+    private func akCancel(appAlarmId: String) async {
+        // Cancela alarme único
+        if let uuid = storedUUID(for: appAlarmId) {
+            try? AlarmManager.shared.cancel(id: uuid)
+            await AcordaProAlarmObserverManager.shared.unregister(uuid: uuid)
+        }
+        // Cancela dias da semana (_day0 … _day6)
+        for d in 0...6 {
+            let dayId = "\(appAlarmId)_day\(d)"
+            if let uuid = storedUUID(for: dayId) {
+                try? AlarmManager.shared.cancel(id: uuid)
+                await AcordaProAlarmObserverManager.shared.unregister(uuid: uuid)
+            }
+        }
+    }
+
+    // ── akWeekday ────────────────────────────────────────────────────────────
+    @available(iOS 26.0, *)
+    private func akWeekday(from day: Int) -> Alarm.Schedule.Relative.Weekday {
+        switch day {
+        case 0: return .sunday
+        case 1: return .monday
+        case 2: return .tuesday
+        case 3: return .wednesday
+        case 4: return .thursday
+        case 5: return .friday
+        default: return .saturday
+        }
+    }
+
     #endif
+
+    // ── unCancelInternal ─────────────────────────────────────────────────────
+    private func unCancelInternal(appAlarmId: String, completion: @escaping () -> Void) {
+        let ud = UserDefaults.standard
+        ud.set(true, forKey: "alarm_enabled_\(appAlarmId)")
+        ud.synchronize()
+        completion()
+    }
+
+    // ── unSchedule ───────────────────────────────────────────────────────────
+    private func unSchedule(appAlarmId: String, hour: Int, minute: Int,
+                             label: String, soundId: String, repeatDays: [Int],
+                             mission: String,
+                             resolve: @escaping RCTPromiseResolveBlock,
+                             reject: @escaping RCTPromiseRejectBlock) {
+        // Fallback para iOS < 26 — agenda via UNUserNotificationCenter
+        var comps = DateComponents()
+        comps.hour = hour; comps.minute = minute; comps.second = 0
+        guard let fireDate = Calendar.current.nextDate(
+            after: Date(), matching: comps, matchingPolicy: .nextTime
+        ) else {
+            reject("SCHEDULE_FAILED", "Nao foi possivel calcular a data", nil)
+            return
+        }
+        let content = UNMutableNotificationContent()
+        content.title = label.isEmpty ? "AcordaPro" : label
+        content.body  = "Hora de acordar!"
+        content.sound = .default
+        content.userInfo = ["alarmId": appAlarmId]
+        let trigger = UNTimeIntervalNotificationTrigger(
+            timeInterval: fireDate.timeIntervalSinceNow, repeats: false)
+        let req = UNNotificationRequest(
+            identifier: "alarm_\(appAlarmId)", content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(req) { error in
+            if let e = error { reject("SCHEDULE_ERROR", e.localizedDescription, e); return }
+            resolve(nil)
+        }
+    }
+
+    // ── unPendingToList ──────────────────────────────────────────────────────
+    private func unPendingToList(_ requests: [UNNotificationRequest]) -> [[String: Any]] {
+        return requests.compactMap { req -> [String: Any]? in
+            guard let alarmId = req.content.userInfo["alarmId"] as? String else { return nil }
+            return ["alarmId": alarmId, "identifier": req.identifier]
+        }
+    }
+
+    // ── registerUNCategory ───────────────────────────────────────────────────
+    private func registerUNCategory() {
+        let stopAction = UNNotificationAction(
+            identifier: "STOP_ALARM", title: "Parar", options: [.foreground])
+        let category = UNNotificationCategory(
+            identifier: "ALARM",
+            actions: [stopAction],
+            intentIdentifiers: [],
+            options: [])
+        UNUserNotificationCenter.current().setNotificationCategories([category])
+    }
 }
