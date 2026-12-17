@@ -51,10 +51,6 @@ export default function ProfileScreen() {
           </View>
           <View style={{ flex: 1 }}>
             <AppText style={s.username}>AcordaPro</AppText>
-            <View style={s.vipRow}>
-              <Ionicons name="star" size={12} color={ACCENT} />
-              <AppText style={s.vipText}>Membro VIP</AppText>
-            </View>
           </View>
         </View>
 
@@ -115,8 +111,6 @@ const s = StyleSheet.create({
   avatarCircle: { width: 64, height: 64, borderRadius: 32, backgroundColor: PRIMARY + '22', borderWidth: 2, borderColor: PRIMARY, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImg:    { width: 56, height: 56 },
   username:     { fontSize: 18, fontFamily: fonts.bold, color: '#fff' },
-  vipRow:       { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
-  vipText:      { fontSize: 12, fontFamily: fonts.semibold, color: ACCENT },
 
   progressCard:      { backgroundColor: CARD, borderRadius: 20, padding: 20, gap: 16 },
   progressTitle:     { fontSize: 16, fontFamily: fonts.bold, color: '#fff' },
