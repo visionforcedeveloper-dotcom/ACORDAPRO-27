@@ -152,10 +152,6 @@ export default function AlarmsScreen() {
               <Ionicons name="alarm" size={16} color="#fff" />
             </View>
             <AppText style={s.logoText}>AcordaPro</AppText>
-            <View style={s.vipBadge}>
-              <AppText style={s.vipCrown}>👑</AppText>
-              <AppText style={s.vipText}>VIP</AppText>
-            </View>
           </View>
         </View>
 
@@ -230,9 +226,6 @@ const s = StyleSheet.create({
   headerLeft: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   logoCircle: { width: 32, height: 32, borderRadius: 16, backgroundColor: PRIMARY, alignItems: 'center', justifyContent: 'center' },
   logoText:   { fontSize: 18, fontFamily: fonts.bold, color: '#fff' },
-  vipBadge:   { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: '#b45309', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
-  vipCrown:   { fontSize: 10 },
-  vipText:    { fontSize: 10, fontFamily: fonts.bold, color: '#fef3c7' },
 
   // Hero — sem card
   heroSection: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4, minHeight: 160, marginBottom: 8 },
