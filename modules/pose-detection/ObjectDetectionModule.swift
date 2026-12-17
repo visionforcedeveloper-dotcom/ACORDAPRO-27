@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ObjectDetectionModule.swift
  *
  * Detecção de objetos on-device via MediaPipe Object Detector.
@@ -127,4 +127,4 @@ class ObjectDetectionModule: NSObject {
     }
   }
   #endif
-}0\
+}

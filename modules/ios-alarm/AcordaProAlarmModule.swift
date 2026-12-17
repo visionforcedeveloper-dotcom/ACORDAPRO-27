@@ -1,4 +1,4 @@
-import Foundation
+Ôªøimport Foundation
 import UserNotifications
 import AVFoundation
 import SwiftUI
@@ -1474,82 +1474,22 @@ class AcordaProAlarmModule: NSObject {
                             schedule: schedule,
                             attributes: dayAttrs,
                             stopIntent: AcordaProStopIntent(alarmId: dayId),
-                            secondaryInte0\rßm˚¸   @   ‹åN    FB88748EE91AD70E45A3732605EF6F47A027119E349DF167551182B05C21EE4E   Ñô        øﬁ¿†d ¿” Hœb√∆¯≤wHöD‚0˘>â9—ÎÀnó§¨Ñ¸âÎ’∫ˇ:ûıâ€&µ
-<¨         ·\`d   $	@`    "E"È`   Ÿ$@$ä:o(         $  ÷$  ’4˜ßå;¯è  ’4˜÷$  ‘$  ”4ı”l¯˜ˆı
-◊ª  ·é`∆ $@`    "ÂHp@      - ≥ \   æ∑  2∏  aÉ ]   ±˙  /˚  ë≥ d   K˚  l˚  ∑ e   "È:`~  $$	A$E$!$@$%$@$)$-$Ÿ$=$M$@$Q$!@$a$)2$e$e5$i$%@$m$)@$}$-@$Å$1@$ë$5@$°$9@$±$	8$µ$=@$≈$A@$…$E@$Õ$I@$—$’$·$Ì$M@$Ò$Q@$ı$	$$U@$$•3$$Y@$!$]@$%$a@$)$1'$9$e@$I$i@$Y$y5$i$≠3$m$m@$q$Ö$q@$â$u@$ç$ë$y@$ï$}@$ô$Å@$ù$Ö@$°$â@$•$ç@$©$ë@$≠$ï@$±$µ$ô@$π$ù@$Ω$°@$¡$•@$≈$—$’$Ÿ$©@$È$ı$≠@$$±@$Q$%Y$5$9$=$µ@$M$Q$a$π@$e$-!$u$y$Ω@$}$¡@$ç$≈@$ë$…@$ï$Õ@$•$—@$©$≠$’@$Ω$Ÿ@$Õ$›@$›$·@$Ì$Â@$˝$È@$$$I$U$Ì@$e$π>$u$Å$Ò@$ë$ı@$°$˘@$±$˝@$¡$—$·$A$Â$A$È$	A$Ì$Ò$ı$˘$˝$A$$A$$	$$$ë+$!$A$1$5$A$9$A$I$Q$!A$a$%A$q$)A$u$-A$Ö$â$1A$ç$ë$5A$ï$9A$ô$ç;$ù$’*$°$=A$±$AA$µ$EA$≈$…$Õ$IA$—$’$Ÿ$›$·$Â$MA$È$QA$Ì$UA$Ò$YA$ı$˝$]A$$aA$$eA$-$iA$1$mA$5$qA$9$’2$=$A$uA$E$I$yA$M$Q$U$Y$]$}A$a$e$ÅA$i$u$ÖA$y$âA$}$çA$Å$Ö$â$ëA$ç$ô$ïA$•$ôA$µ$π$ùA$Ω$¡$≈$…$°A$Õ$—$’$•A$Ÿ$›$©A$·$≠A$Â$È$±A$Ì$µA$Ò$πA$ı$˘$ΩA$˝$$¡A$$$$$$!$%$≈A$)$ô3$9$…A$I$ÕA$Y$—A$i$’A$m$ŸA$}$›A$ç$ë$ù$©$±$Ω$·A$¡$ÂA$≈$…$’$Ÿ$Â$È$$ÈA$$$$ÌA$!$ÒA$%$ıA$)$-$1$5$9$M$˘A$Q$a$i$˝A$m$B$q$u$y$}$Å$Ö$â$B$ç$	B$ù$B$≠$B$±$B$µ$B$π$B$Ω$!B$¡$…$—$’$%B$Ÿ$)B$›$·$È$Ò$-B$ı$1B$˘$5B$˝$9B$$=B$$AB$	$EB$%$IB$5$MB$E$QB$I$UB$M$YB$]$i$]B$y$Ö$aB$ï$≠$π$≈$›$Ì$˘$eB$	Å$$iB$)$mB$9$qB$=$uB$A$yB$E$}B$U$ÅB$Y$ÖB$]$âB$a$çB$q$Å$ëB$Ö$â$ïB$ç$ôB$ù$ùB$°$°B$•$©$•B$≠$È7$±$©B$µ$≠B$π$±B$Ω$$µB$$πB$	$$$ΩB$!$¡B$1$≈B$A$E$…B$I$ÕB$M$—B$]$a$’B$e$ŸB$i$›B$m$·B$q$ÂB$u$ÈB$y$ÌB$}$ÒB$Å$ıB$Ö$'$â$˘B$ç$˝B$ë$C$ï$C$ô$	C$ù$C$°$C$•$©$≠$±$µ$C$π$C$Ω$C$¡$!C$—$%C$’$·$Ì$)C$Ò$-C$$Y-$$1C$	$5C$$9C$$=C$$AC$%$EC$)$IC$9$MC$I$M$QC$Q$UC$U$YC$Y$]C$]$aC$a$e$i$eC$y$iC$}$mC$ç$qC$ù$©$µ$≈$’$Ì$Ò$ı$Ì'$˘$uC$˝$yC$$$$}C$)$ÅC$=$A$E$M$U$]$ÖC$m$q$âC$Å$çC$Ö$â$ç$ëC$ë$ï$ïC$ô$ù$ôC$°$ùC$•$±$°C$µ$•C$π$Ω$…$©C$Õ$·$Â$≠C$ı$	$$Â2$$±C$!$µC$%$)$πC$-$ΩC$1$¡C$5$9$=$A$E$≈C$I$…C$M$ÕC$Q$Y$]$a$—C$q$’C$u$ŸC$y$›C$}$·C$Å$ÂC$Ö$ÈC$ù$ÌC$±$µ$π$Õ$—$›$·$Â$È$ÒC$Ì$˝$ıC$$˘C$$˝C$	$$D$$$D$$	D$$D$!$D$%$D$)$D$-$D$1$!D$5$%D$9$=$)D$A$E$Y$]$a$q$u$y$-D$}$Å$Ö$â$ç$ë$ï$ô$ù$1D$°$5D$•$)$©$9D$≠$=D$±$AD$µ$ED$π$ID$Ω$MD$¡$QD$≈$UD$…$YD$Õ$]D$—$aD$’$Ÿ$›$eD$·$Ì$Ò$˝$$$$9$=$A$E$I$M$Q$U$a$iD$e$i$mD$y$Å$qD$ë$ù$uD$≠•q
-Y$yDvA˝¡	J<$}D$ÅD$Ω$Õ$› 8≈\$È·$ı$	$$$$$Ü*$!æ$1$A≤$E÷$UN!$e$u$ÖD$yU$â$ô$âD$ù~;$•&$≠$µ∆$πÚ;$…$çD$ŸB $ëD$›$ïD$Ì$ôD$ùD$°D$±D$µD$πD$˝$=$$ΩD$$¡D$$≈D$$…D$!$ÕD$1$—D$’D
-P÷Q$A$M$ŸD$]$›D$yn;$â$ç$·D$ù$ÂD$©$ÈDF$ÌD$≈$I+$ÂﬁC…$È$Ì$ÒD$˝$ıD$$$˘D$$E<$˝D$E$E$%$)$	EŸ
-$EG$5$E$E$E$U$E$Y$E$]$!E$a$m$y$%E$â$)E$ç$-E$1E$5E$ô$ù$EEj5 $IE$°$±$YE$]EE$aE$eE$µ$≈$uE$yE$…$Ÿ$âE$çE$ëE$ïE$ôE$ùE$›$≠E$ıE$±E$È$$Ì$µE$˘E$Ÿ$˝E$πE$F$ΩE$F$¡E$Ò$≈E$	F$…E$ı$ÕE$F$—E$F$$F$’E$F$	$F$ŸE$!F$›E$%F$·E$)F$A2$˘$ÂE$-F$ÈE$1F$Ë$5F$ÌE$9F$ÒE$—$=F$AF$IF$˝$MF$QF$$$q5$aF$eF$iF$mF$qF$uF$ÅF$$ëF$ïF$ôF$°F$©F$¡F$ÕF$·F$ÌF$ıF$˝F$G$GY$G$G$G$)G$QG$]G$}G$âG$ùG$©G$ΩG$¡G$ŸG$·G$ÂG$ÌG$ıG$˝G$H$	H$H$H$!H$-H$1H$9H$AH$QH$YH$]H$eH$mH$}H$ÅH$%$5$ëH$ïH$ôHé;$ùH$≠H$πH$ÕH$—H$’H$ÂH$˘H$	I$9$A-$I$U$a$m$1+$}$I$Å$I$ë$I$ï$°$I$I$!I$%I$)I$-I$1I$Ò5$5I$9I$=I$AI$EI$II$MI1$•$©$≠$A>$±$µ$uI$π$yI$…$}I$Ÿ$ÅI$›$ÖI$·ù$Â$È$Ì$˘$˝$âI$$$$$-$1$A$E$I$M$ôI$Q$U$ùI$Y$i$u$}$°$•$≠I$≠$Ω$¡$…$Õ$ΩI$—$’$Ÿ$·$ÕI$Â$È$Ì$˘$—I$ $! $›$% $1 $5 $A $’I$E $ŸI$I $›I$M $·I$Q $ÂI$tent,
-                                             trigger: trigger)) { e in
-                if let e = e, firstError == nil { firstError = e }
-                group.leave()
+
+                            secondaryIntent: hasMission ? AcordaProMissionIntent(alarmId: dayId) : nil,
+                            sound: alarmSound
+                        )
+                        let _ = try await AlarmManager.shared.schedule(id: dayUUID, configuration: dayConfig)
+                        await AcordaProAlarmObserverManager.shared.register(
+                            uuid: dayUUID, appAlarmId: dayId, soundId: soundId)
+                        NSLog("[ACORDAPRO_ALARM] agendado repetitivo: %@ dia %d", dayId, day)
+                    }
+                }
+
+                resolve(nil)
+            } catch {
+                NSLog("[ACORDAPRO_ALARM] erro ao agendar: %@", error.localizedDescription)
+                reject("SCHEDULE_ERROR", error.localizedDescription, error)
             }
         }
-        group.notify(queue: .main) {
-            if let e = firstError { reject("SCHEDULE_FAILED", e.localizedDescription, e) }
-            else { resolve(nil) }
-        }
     }
-
-    private func unCancelInternal(appAlarmId: String, completion: @escaping () -> Void) {
-        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-            let ids = requests.filter {
-                $0.identifier == "acordapro_alarm_\(appAlarmId)"
-                || $0.identifier.hasPrefix("acordapro_alarm_\(appAlarmId)_day")
-                || $0.identifier == "acordapro_alarm_\(appAlarmId)_snooze"
-            }.map { $0.identifier }
-            if !ids.isEmpty {
-                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
-            }
-            completion()
-        }
-    }
-
-    private func unPendingToList(_ requests: [UNNotificationRequest]) -> [[String: Any]] {
-        AcordaProAlarmModule.unPendingToListStatic(requests)
-    }
-
-    static func unPendingToListStatic(_ requests: [UNNotificationRequest]) -> [[String: Any]] {
-        requests.filter { $0.identifier.hasPrefix("acordapro_alarm_") }.map { req in
-            var info: [String: Any] = ["identifier": req.identifier, "mechanism": "userNotifications"]
-            if let id = req.content.userInfo["alarmId"] as? String { info["alarmId"] = id }
-            if let t = req.trigger as? UNCalendarNotificationTrigger {
-                info["hour"]    = t.dateComponents.hour ?? -1
-                info["minute"]  = t.dateComponents.minute ?? -1
-                info["weekday"] = t.dateComponents.weekday ?? -1
-                info["repeats"] = t.repeats
-            }
-            return info
-        }
-    }
-
-    private func buildUNContent(appAlarmId: String, label: String,
-                                 soundId: String, mission: String) -> UNMutableNotificationContent {
-        let c = UNMutableNotificationContent()
-        c.title = "‚è∞ \(label.isEmpty ? "AcordaPro" : label)"
-        c.body  = mission != "none" ? "Toque para completar sua miss√£o e desligar" : "Hora de acordar!"
-        c.categoryIdentifier = AcordaProAlarmModule.unCat
-        c.userInfo = ["alarmId": appAlarmId, "mission": mission]
-        let fileName = AcordaProPersistentPlayer.shared.soundFileNameFor(soundId: soundId)
-        c.sound = UNNotificationSound(named: UNNotificationSoundName(fileName))
-        if #available(iOS 15.0, *) { c.interruptionLevel = .timeSensitive }
-        return c
-    }
-
-    private func buildCalendarTrigger(hour: Int, minute: Int,
-                                       weekday: Int?) -> UNCalendarNotificationTrigger {
-        var c = DateComponents(); c.hour = hour; c.minute = minute; c.second = 0
-        if let wd = weekday { c.weekday = wd }
-        return UNCalendarNotificationTrigger(dateMatching: c, repeats: weekday != nil)
-    }
-
-    private func registerUNCategory() {
-        let cat = UNNotificationCategory(
-            identifier: AcordaProAlarmModule.unCat,
-            actions: [], intentIdentifiers: [], options: [.customDismissAction]
-        )
-        UNUserNotificationCenter.current().setNotificationCategories([cat])
-    }
-
-    @objc static func requiresMainQueueSetup() -> Bool { true }
 }
