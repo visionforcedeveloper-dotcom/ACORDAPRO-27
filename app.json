@@ -32,7 +32,7 @@
         "NSCameraUsageDescription": "Precisamos da câmera para a missão de foto.",
         "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para mostrar o clima da sua cidade."
       },
-      "buildNumber": "218"
+      "buildNumber": "219"
     },
     "android": {
       "adaptiveIcon": {
@@ -111,7 +111,6 @@
             "./assets/sons/perigo.mp3",
             "./assets/sons/sirene.mp3",
             "./assets/sons/Trompete 01.mp3",
-            "./assets/sons/Trompete 02.mp3",
             "./assets/sons/SOM DO GALO.mp3",
             "./assets/sons/SOM DO GALO 02.mp3"
           ],
