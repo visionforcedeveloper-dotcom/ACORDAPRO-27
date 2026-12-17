@@ -1492,4 +1492,5 @@ class AcordaProAlarmModule: NSObject {
             }
         }
     }
+    #endif
 }
