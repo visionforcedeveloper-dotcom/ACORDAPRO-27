@@ -18,8 +18,7 @@
       },
       "android": {
         "buildType": "apk",
-        "credentialsSource": "local",
-        "withoutCredentials": false
+        "credentialsSource": "remote"
       },
       "ios": {
         "simulator": false,
@@ -34,7 +33,7 @@
       },
       "android": {
         "buildType": "apk",
-        "credentialsSource": "local"
+        "credentialsSource": "remote"
       }
     },
     "production": {
@@ -45,7 +44,7 @@
       },
       "android": {
         "buildType": "app-bundle",
-        "credentialsSource": "local"
+        "credentialsSource": "remote"
       },
       "ios": {
         "credentialsSource": "remote",
