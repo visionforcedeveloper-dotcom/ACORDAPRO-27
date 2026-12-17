@@ -1,0 +1,16 @@
+# O EAS usa este arquivo em vez do .gitignore para o upload do projeto
+# Excluímos apenas o que realmente não é necessário para o build
+
+node_modules/
+.expo/
+dist/
+web-build/
+.DS_Store
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.tsbuildinfo
+.metro-health-check*
+
+# iOS não necessário para build Android
+ios/
