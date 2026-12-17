@@ -231,21 +231,10 @@ export default function AppNavigator() {
     if (!completed) return;
     try {
       const pro = await isUserPro();
-
-      // Se assinatura expirou/cancelou → emite evento para bloquear missões imediatamente
       if (!pro) {
         DeviceEventEmitter.emit('pro_status_changed');
       }
-
-      const show = await shouldShowPaywall();
-      if (show) {
-        // Evita navegar para Paywall se já estiver nela
-        const currentRoute = navigationRef.current?.getCurrentRoute();
-        if (currentRoute?.name === 'Paywall') return;
-        navigationRef.current?.navigate('Paywall');
-      }
-
-      // Registra abertura — trackAppOpen funciona para todos os usuários
+      // Paywall exibido apenas ao salvar alarme — sem exibição automática
       trackAppOpen(pro).catch(() => {});
     } catch {}
   }, [completed]);

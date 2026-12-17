@@ -11,6 +11,7 @@ import { useOnboardingStore } from '../../src/store/onboardingStore';
 import { scheduleAlarm } from '../../src/services/alarmService';
 import { SOUNDS, playAlarmSound, stopAlarmSound, DEFAULT_SOUND_ID } from '../../src/services/soundService';
 import TimePicker from '../../src/components/TimePicker';
+import { hasAccess } from '../../src/services/trialService';
 
 // ─── Passo 1: Hora ───────────────────────────────────────────────────────────
 function StepTime({ hour, minute, onChange, onNext }: {
@@ -169,6 +170,8 @@ export default function WizardScreen() {
   const TOTAL = 3;
 
   const saveAndFinish = async () => {
+    const access = await hasAccess();
+    if (!access) { navigation.navigate('Paywall'); return; }
     const alarm = {
       id: Date.now().toString(),
       hour, minute,

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   View, TouchableOpacity, StyleSheet, ActivityIndicator,
   ScrollView, Alert,
@@ -7,15 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
-import type { PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
 import Purchases from 'react-native-purchases';
 import AppText from '../src/components/AppText';
 import { fonts } from '../src/theme';
-import {
-  getCurrentOffering,
-  restorePurchases,
-  PRO_ENTITLEMENT,
-} from '../src/services/purchaseService';
+import { restorePurchases, PRO_ENTITLEMENT } from '../src/services/purchaseService';
 import { trackEvent } from '../src/services/analyticsService';
 import type { RootStackParamList } from '../src/navigation/AppNavigator';
 
@@ -25,35 +20,44 @@ const BG      = '#0d1117';
 const CARD    = '#161b27';
 const PRIMARY = '#2563eb';
 const GOLD    = '#f59e0b';
+const GREEN   = '#16a34a';
+
+// Planos fixos — sem buscar RevenueCat (precos definidos aqui)
+const PLANS = [
+  {
+    id: 'monthly',
+    period: 'Mensal',
+    periodSub: 'por mes',
+    originalPrice: 'R$ 79,90',
+    price: 'R$ 19,90',
+    savings: null,
+    revenueCatId: '$rc_monthly',
+  },
+  {
+    id: 'annual',
+    period: 'Anual',
+    periodSub: 'por ano',
+    originalPrice: 'R$ 119,90',
+    price: 'R$ 49,90',
+    savings: 'Economize 58%',
+    revenueCatId: '$rc_annual',
+  },
+];
 
 const FEATURES = [
-  { icon: 'alarm-outline',             text: 'Alarmes ilimitados' },
-  { icon: 'trophy-outline',            text: 'Todas as missoes desbloqueadas' },
-  { icon: 'musical-notes-outline',     text: 'Todos os sons de alarme' },
-  { icon: 'analytics-outline',         text: 'Relatorios e estatisticas' },
-  { icon: 'shield-checkmark-outline',  text: 'Sem anuncios' },
+  { icon: 'alarm-outline',            text: 'Alarmes ilimitados' },
+  { icon: 'trophy-outline',           text: 'Todas as missoes desbloqueadas' },
+  { icon: 'musical-notes-outline',    text: 'Todos os sons de alarme' },
+  { icon: 'analytics-outline',        text: 'Relatorios e estatisticas' },
+  { icon: 'shield-checkmark-outline', text: 'Sem anuncios' },
 ];
 
 export default function PaywallScreen() {
   const navigation = useNavigation<Nav>();
 
-  const [offering, setOffering]     = useState<PurchasesOffering | null>(null);
-  const [selected, setSelected]     = useState<PurchasesPackage | null>(null);
-  const [loading, setLoading]       = useState(true);
+  const [selected, setSelected]     = useState<string>('annual');
   const [purchasing, setPurchasing] = useState(false);
   const [restoring, setRestoring]   = useState(false);
-
-  useEffect(() => {
-    trackEvent('paywall_viewed', {});
-    getCurrentOffering().then((o) => {
-      setOffering(o);
-      if (o?.availablePackages?.length) {
-        const annual = o.availablePackages.find((p) => p.packageType === 'ANNUAL');
-        setSelected(annual ?? o.availablePackages[0]);
-      }
-      setLoading(false);
-    });
-  }, []);
 
   const dismiss = () => {
     if (navigation.canGoBack()) navigation.goBack();
@@ -61,12 +65,24 @@ export default function PaywallScreen() {
   };
 
   const handlePurchase = async () => {
-    if (!selected) return;
+    const plan = PLANS.find((p) => p.id === selected);
+    if (!plan) return;
     setPurchasing(true);
     try {
-      const { customerInfo } = await Purchases.purchasePackage(selected);
+      // Busca o pacote correspondente ao ID do RevenueCat
+      const offerings = await Purchases.getOfferings();
+      const pkg = offerings.current?.availablePackages.find(
+        (p) => p.packageType === (selected === 'annual' ? 'ANNUAL' : 'MONTHLY')
+      ) ?? offerings.current?.availablePackages[0];
+
+      if (!pkg) {
+        Alert.alert('Indisponivel', 'Plano nao disponivel no momento. Tente novamente.');
+        return;
+      }
+
+      const { customerInfo } = await Purchases.purchasePackage(pkg);
       if (customerInfo.entitlements.active[PRO_ENTITLEMENT]) {
-        trackEvent('subscription_started', { packageId: selected.identifier });
+        trackEvent('subscription_started', { plan: selected });
         dismiss();
       }
     } catch (e: any) {
@@ -84,7 +100,7 @@ export default function PaywallScreen() {
       const isPro = await restorePurchases();
       if (isPro) {
         trackEvent('subscription_restored', {});
-        Alert.alert('Restaurado!', 'Sua assinatura foi restaurada com sucesso.', [
+        Alert.alert('Restaurado!', 'Sua assinatura foi restaurada.', [
           { text: 'OK', onPress: dismiss },
         ]);
       } else {
@@ -97,38 +113,11 @@ export default function PaywallScreen() {
     }
   };
 
-  const formatPrice = (pkg: PurchasesPackage) => pkg.product.priceString;
-
-  const formatPeriod = (pkg: PurchasesPackage) => {
-    switch (pkg.packageType) {
-      case 'ANNUAL':  return 'por ano';
-      case 'MONTHLY': return 'por mes';
-      case 'WEEKLY':  return 'por semana';
-      default:        return '';
-    }
-  };
-
-  const periodLabel = (pkg: PurchasesPackage) => {
-    switch (pkg.packageType) {
-      case 'ANNUAL':  return 'Anual';
-      case 'MONTHLY': return 'Mensal';
-      case 'WEEKLY':  return 'Semanal';
-      default:        return pkg.identifier;
-    }
-  };
-
-  const annualSavings = (pkg: PurchasesPackage, packages: PurchasesPackage[]) => {
-    if (pkg.packageType !== 'ANNUAL') return null;
-    const monthly = packages.find((p) => p.packageType === 'MONTHLY');
-    if (!monthly) return null;
-    const savings = Math.round((1 - pkg.product.price / (monthly.product.price * 12)) * 100);
-    return savings > 0 ? `Economize ${savings}%` : null;
-  };
-
   return (
     <View style={s.container}>
       <SafeAreaView style={s.inner} edges={['top', 'bottom']}>
 
+        {/* Header */}
         <View style={s.header}>
           <TouchableOpacity style={s.closeBtn} onPress={dismiss} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}>
             <Ionicons name="close" size={22} color="#94a3b8" />
@@ -140,9 +129,12 @@ export default function PaywallScreen() {
         </View>
 
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.scroll}>
-          <AppText style={s.title}>Acorde com{'\n'}superpoderes</AppText>
-          <AppText style={s.subtitle}>Desbloqueie todos os recursos e conquiste sua manha.</AppText>
 
+          {/* Titulo */}
+          <AppText style={s.title}>Acorde com{'\n'}superpoderes</AppText>
+          <AppText style={s.subtitle}>Para salvar alarmes, assine o AcordaPro e conquiste sua manha.</AppText>
+
+          {/* Features */}
           <View style={s.featureList}>
             {FEATURES.map((f) => (
               <View key={f.text} style={s.featureRow}>
@@ -154,55 +146,53 @@ export default function PaywallScreen() {
             ))}
           </View>
 
-          {loading ? (
-            <ActivityIndicator color={PRIMARY} style={{ marginVertical: 32 }} />
-          ) : !offering?.availablePackages?.length ? (
-            <AppText style={s.noPlans}>Planos nao disponiveis no momento.</AppText>
-          ) : (
-            <View style={s.plans}>
-              {offering.availablePackages.map((pkg) => {
-                const isSelected = selected?.identifier === pkg.identifier;
-                const savings    = annualSavings(pkg, offering.availablePackages);
-                return (
-                  <TouchableOpacity
-                    key={pkg.identifier}
-                    style={[s.planCard, isSelected && s.planCardSelected]}
-                    onPress={() => setSelected(pkg)}
-                    activeOpacity={0.8}
-                  >
-                    <View style={s.planLeft}>
-                      <View style={[s.radio, isSelected && s.radioSelected]}>
-                        {isSelected && <View style={s.radioDot} />}
-                      </View>
-                      <View>
-                        <AppText style={[s.planLabel, isSelected && s.planLabelSelected]}>
-                          {periodLabel(pkg)}
-                        </AppText>
-                        <AppText style={s.planPeriod}>{formatPeriod(pkg)}</AppText>
-                      </View>
+          {/* Planos */}
+          <View style={s.plans}>
+            {PLANS.map((plan) => {
+              const isSel = selected === plan.id;
+              return (
+                <TouchableOpacity
+                  key={plan.id}
+                  style={[s.planCard, isSel && s.planCardSelected]}
+                  onPress={() => setSelected(plan.id)}
+                  activeOpacity={0.8}
+                >
+                  {/* Badge economize */}
+                  {plan.savings && (
+                    <View style={s.savingsBadge}>
+                      <AppText style={s.savingsText}>{plan.savings}</AppText>
                     </View>
-                    <View style={s.planRight}>
-                      {savings && (
-                        <View style={s.savingsBadge}>
-                          <AppText style={s.savingsText}>{savings}</AppText>
-                        </View>
-                      )}
-                      <AppText style={[s.planPrice, isSelected && s.planPriceSelected]}>
-                        {formatPrice(pkg)}
-                      </AppText>
+                  )}
+
+                  <View style={s.planLeft}>
+                    <View style={[s.radio, isSel && s.radioSelected]}>
+                      {isSel && <View style={s.radioDot} />}
                     </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </View>
-          )}
+                    <View>
+                      <AppText style={[s.planLabel, isSel && s.planLabelSelected]}>{plan.period}</AppText>
+                      <AppText style={s.planPeriod}>{plan.periodSub}</AppText>
+                    </View>
+                  </View>
+
+                  <View style={s.planRight}>
+                    {/* Preco original riscado */}
+                    <AppText style={s.planOriginalPrice}>{plan.originalPrice}</AppText>
+                    {/* Preco com desconto */}
+                    <AppText style={[s.planPrice, isSel && s.planPriceSelected]}>{plan.price}</AppText>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
         </ScrollView>
 
+        {/* CTA */}
         <View style={s.footer}>
           <TouchableOpacity
-            style={[s.ctaBtn, (!selected || purchasing) && s.ctaBtnDisabled]}
+            style={[s.ctaBtn, purchasing && s.ctaBtnDisabled]}
             onPress={handlePurchase}
-            disabled={!selected || purchasing}
+            disabled={purchasing}
             activeOpacity={0.85}
           >
             {purchasing
@@ -246,27 +236,41 @@ const s = StyleSheet.create({
   featureIcon: { width: 36, height: 36, borderRadius: 10, backgroundColor: PRIMARY + '22', alignItems: 'center', justifyContent: 'center' },
   featureText: { fontSize: 15, fontFamily: fonts.regular, color: '#e2e8f0', flex: 1 },
 
-  plans:   { gap: 12 },
-  noPlans: { color: '#64748b', textAlign: 'center', marginVertical: 32, fontFamily: fonts.regular },
+  plans: { gap: 12 },
 
-  planCard:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: CARD, borderRadius: 16, padding: 16, borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.08)' },
-  planCardSelected: { borderColor: PRIMARY, backgroundColor: PRIMARY + '18' },
-  planLeft:         { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  planRight:        { alignItems: 'flex-end', gap: 4 },
+  planCard: {
+    backgroundColor: CARD, borderRadius: 16, padding: 18,
+    borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.08)',
+    position: 'relative',
+  },
+  planCardSelected: { borderColor: PRIMARY, backgroundColor: PRIMARY + '12' },
+
+  savingsBadge: {
+    position: 'absolute', top: -10, right: 16,
+    backgroundColor: GREEN, borderRadius: 8,
+    paddingHorizontal: 10, paddingVertical: 4,
+  },
+  savingsText: { fontSize: 11, fontFamily: fonts.bold, color: '#fff' },
+
+  planLeft:  { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
+  planRight: { alignItems: 'flex-start', gap: 2 },
 
   radio:         { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: '#475569', alignItems: 'center', justifyContent: 'center' },
   radioSelected: { borderColor: PRIMARY },
   radioDot:      { width: 10, height: 10, borderRadius: 5, backgroundColor: PRIMARY },
 
-  planLabel:         { fontSize: 15, fontFamily: fonts.semibold, color: '#94a3b8' },
+  planLabel:         { fontSize: 16, fontFamily: fonts.bold, color: '#94a3b8' },
   planLabelSelected: { color: '#fff' },
   planPeriod:        { fontSize: 12, fontFamily: fonts.regular, color: '#475569', marginTop: 2 },
 
-  planPrice:         { fontSize: 17, fontFamily: fonts.bold, color: '#94a3b8' },
+  // Preco original riscado
+  planOriginalPrice: {
+    fontSize: 15, fontFamily: fonts.regular, color: '#64748b',
+    textDecorationLine: 'line-through',
+  },
+  // Preco com desconto
+  planPrice:         { fontSize: 24, fontFamily: fonts.bold, color: '#94a3b8' },
   planPriceSelected: { color: '#fff' },
-
-  savingsBadge: { backgroundColor: '#16a34a', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
-  savingsText:  { fontSize: 11, fontFamily: fonts.bold, color: '#fff' },
 
   footer:         { paddingHorizontal: 20, paddingBottom: 8, gap: 10 },
   ctaBtn:         { backgroundColor: PRIMARY, borderRadius: 16, paddingVertical: 18, alignItems: 'center', shadowColor: PRIMARY, shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.5, shadowRadius: 16, elevation: 10 },

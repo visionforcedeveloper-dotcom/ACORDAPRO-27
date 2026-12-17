@@ -13,7 +13,6 @@ import { formatTime, scheduleAlarm, cancelAlarm } from '../../src/services/alarm
 import Toggle from '../../src/components/Toggle';
 import { useState, useEffect, useRef } from 'react';
 import { fonts } from '../../src/theme';
-import { shouldShowPaywall } from '../../src/services/trialService';
 import { useMissionStore } from '../../src/store/missionStore';
 import { useTranslation } from '../../src/i18n';
 
@@ -110,13 +109,7 @@ export default function AlarmsScreen() {
     prevAlarmCount.current = alarms.length;
   }, [alarms.length]);
 
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      const show = await shouldShowPaywall();
-      if (show) navigation.navigate('Paywall');
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  // Paywall exibido apenas ao salvar alarme
 
   const handleToggle = async (id: string) => {
     const alarm = alarms.find((a) => a.id === id);

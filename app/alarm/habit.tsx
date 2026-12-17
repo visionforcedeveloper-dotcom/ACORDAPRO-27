@@ -16,6 +16,7 @@ import { scheduleAlarm, formatTime } from '../../src/services/alarmService';
 import { colors, spacing, radius, useColors } from '../../src/theme';
 import TimePicker from '../../src/components/TimePicker';
 import { DEFAULT_SOUND_ID } from '../../src/services/soundService';
+import { hasAccess } from '../../src/services/trialService';
 
 type Nav = StackNavigationProp<RootStackParamList>;
 
@@ -95,7 +96,9 @@ export default function HabitAlarmScreen() {
   const toggleDay = (d: number) =>
     setDays((prev) => prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]);
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    const access = await hasAccess();
+    if (!access) { navigation.navigate('Paywall'); return; }
     const label = habitLabel || customLabel || 'Hábito';
     const alarm = {
       id: Date.now().toString(),
