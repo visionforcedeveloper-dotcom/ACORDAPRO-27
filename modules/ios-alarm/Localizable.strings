@@ -1,0 +1,16 @@
+/* AcordaPro — AlarmKit button labels */
+
+/* Stop button shown on lock screen when alarm is ringing */
+"alarm.stop" = "Parar";
+
+/* Mission button shown on lock screen */
+"alarm.mission" = "Missão";
+
+/* Snooze button */
+"alarm.snooze" = "Soneca";
+
+/* Alarm title */
+"alarm.title" = "AcordaPro";
+
+/* Alarm body */
+"alarm.body" = "Hora de acordar!";
