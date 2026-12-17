@@ -1513,7 +1513,7 @@ class AcordaProAlarmModule: NSObject {
 
     // ── akWeekday ────────────────────────────────────────────────────────────
     @available(iOS 26.0, *)
-    private func akWeekday(from day: Int) -> Alarm.Schedule.Relative.Weekday {
+    private func akWeekday(from day: Int) -> Locale.Weekday {
         switch day {
         case 0: return .sunday
         case 1: return .monday
