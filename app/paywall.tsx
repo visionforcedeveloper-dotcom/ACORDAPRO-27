@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   View, TouchableOpacity, StyleSheet, ActivityIndicator,
   ScrollView, Alert,
@@ -7,10 +7,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation } from '@react-navigation/native';
 import type { StackNavigationProp } from '@react-navigation/stack';
+import type { PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
 import Purchases from 'react-native-purchases';
 import AppText from '../src/components/AppText';
 import { fonts } from '../src/theme';
-import { restorePurchases, PRO_ENTITLEMENT } from '../src/services/purchaseService';
+import { getCurrentOffering, restorePurchases, PRO_ENTITLEMENT } from '../src/services/purchaseService';
 import { trackEvent } from '../src/services/analyticsService';
 import type { RootStackParamList } from '../src/navigation/AppNavigator';
 
@@ -22,27 +23,16 @@ const PRIMARY = '#2563eb';
 const GOLD    = '#f59e0b';
 const GREEN   = '#16a34a';
 
-// Planos fixos — sem buscar RevenueCat (precos definidos aqui)
-const PLANS = [
-  {
-    id: 'monthly',
-    period: 'Mensal',
-    periodSub: 'por mes',
-    originalPrice: 'R$ 79,90',
-    price: 'R$ 19,90',
-    savings: null,
-    revenueCatId: '$rc_monthly',
-  },
-  {
-    id: 'annual',
-    period: 'Anual',
-    periodSub: 'por ano',
-    originalPrice: 'R$ 119,90',
-    price: 'R$ 49,90',
-    savings: 'Economize 58%',
-    revenueCatId: '$rc_annual',
-  },
-];
+// Precos riscados (marketing) por tipo de plano — podem ser ajustados aqui
+const ORIGINAL_PRICES: Record<string, string> = {
+  ANNUAL:  'R$ 119,90',
+  MONTHLY: 'R$ 79,90',
+  WEEKLY:  'R$ 29,90',
+};
+
+const SAVINGS_LABEL: Record<string, string> = {
+  ANNUAL: 'Economize 58%',
+};
 
 const FEATURES = [
   { icon: 'alarm-outline',            text: 'Alarmes ilimitados' },
@@ -55,9 +45,24 @@ const FEATURES = [
 export default function PaywallScreen() {
   const navigation = useNavigation<Nav>();
 
-  const [selected, setSelected]     = useState<string>('annual');
+  const [offering, setOffering]     = useState<PurchasesOffering | null>(null);
+  const [selected, setSelected]     = useState<PurchasesPackage | null>(null);
+  const [loading, setLoading]       = useState(true);
   const [purchasing, setPurchasing] = useState(false);
   const [restoring, setRestoring]   = useState(false);
+
+  useEffect(() => {
+    trackEvent('paywall_viewed', {});
+    getCurrentOffering().then((o) => {
+      setOffering(o);
+      if (o?.availablePackages?.length) {
+        // Pre-seleciona o anual se existir
+        const annual = o.availablePackages.find((p) => p.packageType === 'ANNUAL');
+        setSelected(annual ?? o.availablePackages[0]);
+      }
+      setLoading(false);
+    });
+  }, []);
 
   const dismiss = () => {
     if (navigation.canGoBack()) navigation.goBack();
@@ -65,24 +70,12 @@ export default function PaywallScreen() {
   };
 
   const handlePurchase = async () => {
-    const plan = PLANS.find((p) => p.id === selected);
-    if (!plan) return;
+    if (!selected) return;
     setPurchasing(true);
     try {
-      // Busca o pacote correspondente ao ID do RevenueCat
-      const offerings = await Purchases.getOfferings();
-      const pkg = offerings.current?.availablePackages.find(
-        (p) => p.packageType === (selected === 'annual' ? 'ANNUAL' : 'MONTHLY')
-      ) ?? offerings.current?.availablePackages[0];
-
-      if (!pkg) {
-        Alert.alert('Indisponivel', 'Plano nao disponivel no momento. Tente novamente.');
-        return;
-      }
-
-      const { customerInfo } = await Purchases.purchasePackage(pkg);
+      const { customerInfo } = await Purchases.purchasePackage(selected);
       if (customerInfo.entitlements.active[PRO_ENTITLEMENT]) {
-        trackEvent('subscription_started', { plan: selected });
+        trackEvent('subscription_started', { packageId: selected.identifier });
         dismiss();
       }
     } catch (e: any) {
@@ -110,6 +103,24 @@ export default function PaywallScreen() {
       Alert.alert('Erro', 'Nao foi possivel restaurar as compras.');
     } finally {
       setRestoring(false);
+    }
+  };
+
+  const periodLabel = (pkg: PurchasesPackage) => {
+    switch (pkg.packageType) {
+      case 'ANNUAL':  return 'Anual';
+      case 'MONTHLY': return 'Mensal';
+      case 'WEEKLY':  return 'Semanal';
+      default:        return pkg.identifier;
+    }
+  };
+
+  const periodSub = (pkg: PurchasesPackage) => {
+    switch (pkg.packageType) {
+      case 'ANNUAL':  return 'por ano';
+      case 'MONTHLY': return 'por mes';
+      case 'WEEKLY':  return 'por semana';
+      default:        return '';
     }
   };
 
@@ -147,52 +158,63 @@ export default function PaywallScreen() {
           </View>
 
           {/* Planos */}
-          <View style={s.plans}>
-            {PLANS.map((plan) => {
-              const isSel = selected === plan.id;
-              return (
-                <TouchableOpacity
-                  key={plan.id}
-                  style={[s.planCard, isSel && s.planCardSelected]}
-                  onPress={() => setSelected(plan.id)}
-                  activeOpacity={0.8}
-                >
-                  {/* Badge economize */}
-                  {plan.savings && (
-                    <View style={s.savingsBadge}>
-                      <AppText style={s.savingsText}>{plan.savings}</AppText>
-                    </View>
-                  )}
+          {loading ? (
+            <ActivityIndicator color={PRIMARY} style={{ marginVertical: 32 }} />
+          ) : !offering?.availablePackages?.length ? (
+            <AppText style={s.noPlans}>Planos nao disponiveis no momento.</AppText>
+          ) : (
+            <View style={s.plans}>
+              {offering.availablePackages.map((pkg) => {
+                const isSel      = selected?.identifier === pkg.identifier;
+                const original   = ORIGINAL_PRICES[pkg.packageType] ?? null;
+                const savings    = SAVINGS_LABEL[pkg.packageType] ?? null;
+                return (
+                  <TouchableOpacity
+                    key={pkg.identifier}
+                    style={[s.planCard, isSel && s.planCardSelected]}
+                    onPress={() => setSelected(pkg)}
+                    activeOpacity={0.8}
+                  >
+                    {savings && (
+                      <View style={s.savingsBadge}>
+                        <AppText style={s.savingsText}>{savings}</AppText>
+                      </View>
+                    )}
 
-                  <View style={s.planLeft}>
-                    <View style={[s.radio, isSel && s.radioSelected]}>
-                      {isSel && <View style={s.radioDot} />}
+                    <View style={s.planLeft}>
+                      <View style={[s.radio, isSel && s.radioSelected]}>
+                        {isSel && <View style={s.radioDot} />}
+                      </View>
+                      <View>
+                        <AppText style={[s.planLabel, isSel && s.planLabelSelected]}>
+                          {periodLabel(pkg)}
+                        </AppText>
+                        <AppText style={s.planPeriod}>{periodSub(pkg)}</AppText>
+                      </View>
                     </View>
-                    <View>
-                      <AppText style={[s.planLabel, isSel && s.planLabelSelected]}>{plan.period}</AppText>
-                      <AppText style={s.planPeriod}>{plan.periodSub}</AppText>
-                    </View>
-                  </View>
 
-                  <View style={s.planRight}>
-                    {/* Preco original riscado */}
-                    <AppText style={s.planOriginalPrice}>{plan.originalPrice}</AppText>
-                    {/* Preco com desconto */}
-                    <AppText style={[s.planPrice, isSel && s.planPriceSelected]}>{plan.price}</AppText>
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-          </View>
+                    <View style={s.planRight}>
+                      {original && (
+                        <AppText style={s.planOriginalPrice}>{original}</AppText>
+                      )}
+                      <AppText style={[s.planPrice, isSel && s.planPriceSelected]}>
+                        {pkg.product.priceString}
+                      </AppText>
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          )}
 
         </ScrollView>
 
         {/* CTA */}
         <View style={s.footer}>
           <TouchableOpacity
-            style={[s.ctaBtn, purchasing && s.ctaBtnDisabled]}
+            style={[s.ctaBtn, (!selected || purchasing) && s.ctaBtnDisabled]}
             onPress={handlePurchase}
-            disabled={purchasing}
+            disabled={!selected || purchasing}
             activeOpacity={0.85}
           >
             {purchasing
