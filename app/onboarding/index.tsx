@@ -453,43 +453,43 @@ export default function OnboardingScreen() {
       case 'intro1': return <SlideIntro1 key={id} onNext={goNext} slideH={h} />;
       case 'intro2': return <SlideIntro2 key={id} onNext={goNext} slideH={h} />;
       case 'quiz1': return (
-        <SlideQuiz key={id} slideH={h} question="Qual e o seu maior desafio para acordar?" options={[
-          { id: 'a', label: 'Apago o alarme sem perceber', icon: 'hand-left-outline' },
-          { id: 'b', label: 'Fico no celular na cama', icon: 'phone-portrait-outline' },
-          { id: 'c', label: 'Me sinto cansado mesmo dormindo', icon: 'bed-outline' },
-          { id: 'd', label: 'Nao consigo dormir cedo', icon: 'moon-outline' },
+        <SlideQuiz key={id} slideH={h} question="Que horas voce costuma acordar?" options={[
+          { id: 'a', label: 'Antes das 6h', icon: 'star-outline' },
+          { id: 'b', label: 'Entre 6h e 8h', icon: 'sunny-outline' },
+          { id: 'c', label: 'Entre 8h e 10h', icon: 'partly-sunny-outline' },
+          { id: 'd', label: 'Depois das 10h', icon: 'moon-outline' },
         ]} onNext={goNext} />
       );
       case 'quiz2': return (
-        <SlideQuiz key={id} slideH={h} question="O que te motiva a acordar cedo?" options={[
-          { id: 'a', label: 'Trabalho ou faculdade', icon: 'briefcase-outline' },
-          { id: 'b', label: 'Academia ou esporte', icon: 'barbell-outline' },
-          { id: 'c', label: 'Mais tempo para mim', icon: 'sunny-outline' },
-          { id: 'd', label: 'Produtividade e foco', icon: 'rocket-outline' },
+        <SlideQuiz key={id} slideH={h} question="Voce considera si mesmo uma pessoa manha?" options={[
+          { id: 'a', label: 'Sim, adoro acordar cedo', icon: 'flash-outline' },
+          { id: 'b', label: 'Depende do dia', icon: 'partly-sunny-outline' },
+          { id: 'c', label: 'Nao, sou coruja', icon: 'moon-outline' },
+          { id: 'd', label: 'So com muito cafe', icon: 'cafe-outline' },
         ]} onNext={goNext} />
       );
       case 'quiz3': return (
-        <SlideQuiz key={id} slideH={h} question="Como voce prefere ser acordado?" options={[
-          { id: 'a', label: 'Som alto e vibracao forte', icon: 'volume-high-outline' },
-          { id: 'b', label: 'Missao para me tirar da cama', icon: 'checkmark-circle-outline' },
-          { id: 'c', label: 'Gradual e suave', icon: 'water-outline' },
-          { id: 'd', label: 'Do jeito mais brutal possivel', icon: 'skull-outline' },
+        <SlideQuiz key={id} slideH={h} question="O que voce faz primeiro ao acordar?" options={[
+          { id: 'a', label: 'Verifico o celular', icon: 'phone-portrait-outline' },
+          { id: 'b', label: 'Vou direto ao banheiro', icon: 'water-outline' },
+          { id: 'c', label: 'Tomo cafe ou agua', icon: 'cafe-outline' },
+          { id: 'd', label: 'Fico parado pensando na vida', icon: 'cloudy-night-outline' },
         ]} onNext={goNext} />
       );
       case 'quiz4': return (
-        <SlideQuiz key={id} slideH={h} question="Quantas vezes voce aperta soneca por dia?" options={[
-          { id: 'a', label: 'Nenhuma, acordo na primeira', icon: 'trophy-outline' },
-          { id: 'b', label: '1 a 2 vezes', icon: 'finger-print-outline' },
-          { id: 'c', label: '3 a 5 vezes', icon: 'repeat-outline' },
-          { id: 'd', label: 'Perco a conta', icon: 'infinite-outline' },
+        <SlideQuiz key={id} slideH={h} question="Qual e a sua rotina matinal ideal?" options={[
+          { id: 'a', label: 'Exercicio e meditacao', icon: 'barbell-outline' },
+          { id: 'b', label: 'Cafe da manha tranquilo', icon: 'restaurant-outline' },
+          { id: 'c', label: 'Produtividade desde cedo', icon: 'laptop-outline' },
+          { id: 'd', label: 'Qual rotina? Socorro', icon: 'help-buoy-outline' },
         ]} onNext={goNext} />
       );
       case 'quiz5': return (
-        <SlideQuiz key={id} slideH={h} question="Como voce se sente ao acordar?" options={[
-          { id: 'a', label: 'Animado e pronto para o dia', icon: 'flash-outline' },
-          { id: 'b', label: 'Precisando de cafe urgente', icon: 'cafe-outline' },
-          { id: 'c', label: 'Com raiva do mundo', icon: 'thunderstorm-outline' },
-          { id: 'd', label: 'Qual e o meu nome?', icon: 'help-circle-outline' },
+        <SlideQuiz key={id} slideH={h} question="Como voce quer transformar suas manha?" options={[
+          { id: 'a', label: 'Ser mais produtivo', icon: 'rocket-outline' },
+          { id: 'b', label: 'Ter mais disposicao', icon: 'sunny-outline' },
+          { id: 'c', label: 'Criar habitos saudaveis', icon: 'leaf-outline' },
+          { id: 'd', label: 'Parar de odiar alarmes', icon: 'happy-outline' },
         ]} onNext={goNext} />
       );
       case 'welcome':  return <SlideWelcome key={id} slideH={h} onNext={() => { trackAppSession().catch(() => {}); goNext(); }} />;
