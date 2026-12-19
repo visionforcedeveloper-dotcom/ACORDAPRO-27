@@ -11,7 +11,7 @@ import { isUserPro } from '../services/trialService';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
 
 const FREE_MISSIONS: MissionType[] = ['math', 'shake', 'write', 'memory'];
-const MASCOT = require('../../assets/acordapro-assets-png/mascot-missions.png');
+const MASCOT = require('../../assets/acordapro-assets-png/mascot-welcome.png');
 
 // Mapeamento missão → imagem PNG
 const MISSION_ICONS: Record<string, any> = {

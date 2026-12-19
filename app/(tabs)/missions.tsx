@@ -11,7 +11,7 @@ import type { RootStackParamList } from '../../src/navigation/AppNavigator';
 import { fonts } from '../../src/theme';
 import { Ionicons } from '@expo/vector-icons';
 
-const MASCOT_MISSIONS = require('../../assets/acordapro-assets-png/mascot-missions.png');
+const MASCOT_MISSIONS = require('../../assets/acordapro-assets-png/mascot-welcome.png');
 
 // Imagens PNG das missões
 const MISSION_IMAGES: Record<string, any> = {

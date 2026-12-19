@@ -32,8 +32,8 @@ const TEXT2   = 'rgba(235,235,245,0.8)';
 const TEXT3   = 'rgba(235,235,245,0.3)';
 
 const MASCOT_NORMAL      = require('../../assets/acordapro-assets-png/mascot-normal.png');
-const MASCOT_MISSIONS    = require('../../assets/acordapro-assets-png/mascot-missions.png');
 const MASCOT_CELEBRATING = require('../../assets/acordapro-assets-png/mascot-celebrating.png');
+const MASCOT_WELCOME     = require('../../assets/acordapro-assets-png/mascot-welcome.png');
 
 const MISSION_ICONS: Record<string, any> = {
   math:        require('../../assets/icones_recortados_png/03_calculadora.png'),
@@ -122,13 +122,7 @@ function SlideIntro2({ onNext, slideH }: { onNext: () => void; slideH?: number }
   return (
     <View style={[s.slide, slideH ? { height: slideH } : {}]}>
       <View style={s.introCenter}>
-        <FadeIn delay={0}>
-          <Image
-            source={MASCOT_CELEBRATING}
-            style={s.introMascot}
-            resizeMode="contain"
-          />
-        </FadeIn>
+        <FadeIn delay={0}><Image source={MASCOT_CELEBRATING} style={s.introMascot} resizeMode="contain" /></FadeIn>
         <FadeIn delay={150}><Text style={s.bigTitle}>{t('onboarding.intro2')}</Text></FadeIn>
         <FadeIn delay={240}><Text style={s.bigSubtitle}>{t('onboarding.intro2Sub')}</Text></FadeIn>
       </View>
@@ -186,7 +180,7 @@ function SlideWelcome({ onNext, slideH }: { onNext: () => void; slideH?: number 
   return (
     <View style={[s.slide, slideH ? { height: slideH } : {}]}>
       <View style={s.introCenter}>
-        <FadeIn delay={0}><Image source={MASCOT_CELEBRATING} style={s.introMascot} resizeMode="contain" /></FadeIn>
+        <FadeIn delay={0}><Image source={MASCOT_WELCOME} style={s.introMascot} resizeMode="contain" /></FadeIn>
         <FadeIn delay={150}><Text style={s.bigTitle}>{t('onboarding.almostThere')}</Text></FadeIn>
         <FadeIn delay={240}><Text style={s.bigSubtitle}>{t('onboarding.almostSub')}</Text></FadeIn>
       </View>
@@ -377,7 +371,7 @@ function SlideMission({ selected, onSelect, onFinish, slideH }: { selected: Miss
           <AppText style={s.missionBannerTitle}>Escolha sua missao{'\n'}de despertar!</AppText>
           <AppText style={s.missionBannerSub}>O que vai te tirar da cama?</AppText>
         </View>
-        <Image source={MASCOT_MISSIONS} style={s.missionBannerMascot} resizeMode="contain" />
+        <Image source={MASCOT_WELCOME} style={s.missionBannerMascot} resizeMode="contain" />
       </View>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.missionGrid}>
         {ONBOARDING_MISSIONS.map((m, index) => {
@@ -417,11 +411,12 @@ export default function OnboardingScreen() {
   const [sound,   setSound]   = useState(DEFAULT_SOUND_ID);
   const [mission, setMission] = useState<MissionType>('math');
 
-  type SlideId = 'intro1' | 'intro2' | 'welcome' | 'perm1' | 'perm2' | 'perm_ios' | 'wiz1' | 'wiz2' | 'wiz3';
+  type SlideId = 'intro1' | 'intro2' | 'quiz1' | 'quiz2' | 'quiz3' | 'welcome' | 'perm1' | 'perm2' | 'perm_ios';
 
-  const androidSlides: SlideId[] = ['intro1','intro2','welcome','perm1','perm2','wiz1','wiz2','wiz3'];
-  const iosSlides:     SlideId[] = ['intro1','intro2','welcome','perm_ios','wiz1','wiz2','wiz3'];
+  const androidSlides: SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','welcome','perm1','perm2'];
+  const iosSlides:     SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','welcome','perm_ios'];
   const SLIDE_IDS = Platform.OS === 'android' ? androidSlides : iosSlides;
+  // TESTE v2 — se voce ver isso o Metro esta funcionando
 
   const [current, setCurrent] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
@@ -434,15 +429,15 @@ export default function OnboardingScreen() {
     } else {
       const alarm = {
         id: Date.now().toString(),
-        hour, minute,
+        hour: 7, minute: 0,
         label: 'Acordar cedo',
         enabled: true,
         repeatDays: [],
-        mission,
+        mission: 'math' as MissionType,
         missionDifficulty: 'medium' as const,
         snoozeEnabled: false,
         snoozeMinutes: 5,
-        sound,
+        sound: DEFAULT_SOUND_ID,
         vibrate: true,
       };
       addAlarm(alarm);
@@ -451,20 +446,41 @@ export default function OnboardingScreen() {
       setCompleted();
       navigation.replace('MainTabs');
     }
-  }, [current, SLIDE_IDS.length, hour, minute, sound, mission]);
+  }, [current, SLIDE_IDS.length]);
 
   const renderSlide = (id: SlideId) => {
     const h = slideH > 0 ? slideH : undefined;
     switch (id) {
       case 'intro1': return <SlideIntro1 key={id} onNext={goNext} slideH={h} />;
       case 'intro2': return <SlideIntro2 key={id} onNext={goNext} slideH={h} />;
+      case 'quiz1': return (
+        <SlideQuiz key={id} slideH={h} question="Qual e o seu maior desafio para acordar?" options={[
+          { id: 'a', label: 'Apago o alarme sem perceber', icon: 'hand-left-outline' },
+          { id: 'b', label: 'Fico no celular na cama', icon: 'phone-portrait-outline' },
+          { id: 'c', label: 'Me sinto cansado mesmo dormindo', icon: 'bed-outline' },
+          { id: 'd', label: 'Nao consigo dormir cedo', icon: 'moon-outline' },
+        ]} onNext={goNext} />
+      );
+      case 'quiz2': return (
+        <SlideQuiz key={id} slideH={h} question="O que te motiva a acordar cedo?" options={[
+          { id: 'a', label: 'Trabalho ou faculdade', icon: 'briefcase-outline' },
+          { id: 'b', label: 'Academia ou esporte', icon: 'barbell-outline' },
+          { id: 'c', label: 'Mais tempo para mim', icon: 'sunny-outline' },
+          { id: 'd', label: 'Produtividade e foco', icon: 'rocket-outline' },
+        ]} onNext={goNext} />
+      );
+      case 'quiz3': return (
+        <SlideQuiz key={id} slideH={h} question="Como voce prefere ser acordado?" options={[
+          { id: 'a', label: 'Som alto e vibracao forte', icon: 'volume-high-outline' },
+          { id: 'b', label: 'Missao para me tirar da cama', icon: 'checkmark-circle-outline' },
+          { id: 'c', label: 'Gradual e suave', icon: 'water-outline' },
+          { id: 'd', label: 'Do jeito mais brutal possivel', icon: 'skull-outline' },
+        ]} onNext={goNext} />
+      );
       case 'welcome':  return <SlideWelcome key={id} slideH={h} onNext={() => { trackAppSession().catch(() => {}); goNext(); }} />;
       case 'perm_ios': return <SlideIosPermission key={id} slideH={h} onNext={goNext} />;
       case 'perm1':    return <SlidePermission key={id} slideH={h} title={t('onboarding.permAlarm')} why={t('onboarding.permAlarmWhy')} icon="alarm-outline" permKey="exactAlarm" onNext={goNext} />;
       case 'perm2':    return <SlidePermission key={id} slideH={h} title={t('onboarding.permBattery')} why={t('onboarding.permBatteryWhy')} icon="battery-charging-outline" permKey="battery" onNext={goNext} />;
-      case 'wiz1':     return <SlideHour key={id} slideH={h} hour={hour} minute={minute} onChange={(h2, m) => { setHour(h2); setMinute(m); }} onNext={goNext} />;
-      case 'wiz2':     return <SlideSound key={id} slideH={h} selected={sound} onSelect={setSound} onNext={goNext} />;
-      case 'wiz3':     return <SlideMission key={id} slideH={h} selected={mission} onSelect={setMission} onFinish={goNext} />;
       default:         return null;
     }
   };
