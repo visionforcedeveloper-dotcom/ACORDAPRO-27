@@ -411,12 +411,11 @@ export default function OnboardingScreen() {
   const [sound,   setSound]   = useState(DEFAULT_SOUND_ID);
   const [mission, setMission] = useState<MissionType>('math');
 
-  type SlideId = 'intro1' | 'intro2' | 'quiz1' | 'quiz2' | 'quiz3' | 'welcome' | 'perm1' | 'perm2' | 'perm_ios';
+  type SlideId = 'intro1' | 'intro2' | 'quiz1' | 'quiz2' | 'quiz3' | 'quiz4' | 'quiz5' | 'welcome' | 'perm1' | 'perm2' | 'perm_ios';
 
-  const androidSlides: SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','welcome','perm1','perm2'];
-  const iosSlides:     SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','welcome','perm_ios'];
+  const androidSlides: SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','quiz4','quiz5','welcome','perm1','perm2'];
+  const iosSlides:     SlideId[] = ['intro1','intro2','quiz1','quiz2','quiz3','quiz4','quiz5','welcome','perm_ios'];
   const SLIDE_IDS = Platform.OS === 'android' ? androidSlides : iosSlides;
-  // TESTE v2 — se voce ver isso o Metro esta funcionando
 
   const [current, setCurrent] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
@@ -475,6 +474,22 @@ export default function OnboardingScreen() {
           { id: 'b', label: 'Missao para me tirar da cama', icon: 'checkmark-circle-outline' },
           { id: 'c', label: 'Gradual e suave', icon: 'water-outline' },
           { id: 'd', label: 'Do jeito mais brutal possivel', icon: 'skull-outline' },
+        ]} onNext={goNext} />
+      );
+      case 'quiz4': return (
+        <SlideQuiz key={id} slideH={h} question="Quantas vezes voce aperta soneca por dia?" options={[
+          { id: 'a', label: 'Nenhuma, acordo na primeira', icon: 'trophy-outline' },
+          { id: 'b', label: '1 a 2 vezes', icon: 'finger-print-outline' },
+          { id: 'c', label: '3 a 5 vezes', icon: 'repeat-outline' },
+          { id: 'd', label: 'Perco a conta', icon: 'infinite-outline' },
+        ]} onNext={goNext} />
+      );
+      case 'quiz5': return (
+        <SlideQuiz key={id} slideH={h} question="Como voce se sente ao acordar?" options={[
+          { id: 'a', label: 'Animado e pronto para o dia', icon: 'flash-outline' },
+          { id: 'b', label: 'Precisando de cafe urgente', icon: 'cafe-outline' },
+          { id: 'c', label: 'Com raiva do mundo', icon: 'thunderstorm-outline' },
+          { id: 'd', label: 'Qual e o meu nome?', icon: 'help-circle-outline' },
         ]} onNext={goNext} />
       );
       case 'welcome':  return <SlideWelcome key={id} slideH={h} onNext={() => { trackAppSession().catch(() => {}); goNext(); }} />;
