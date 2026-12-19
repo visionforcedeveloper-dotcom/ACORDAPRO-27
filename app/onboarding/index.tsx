@@ -430,7 +430,7 @@ export default function OnboardingScreen() {
         id: Date.now().toString(),
         hour: 7, minute: 0,
         label: 'Acordar cedo',
-        enabled: true,
+        enabled: false,
         repeatDays: [],
         mission: 'math' as MissionType,
         missionDifficulty: 'medium' as const,

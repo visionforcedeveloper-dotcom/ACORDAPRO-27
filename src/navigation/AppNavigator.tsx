@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { Animated, TouchableOpacity, View, StyleSheet, NativeModules, Platform, AppState, DeviceEventEmitter, Linking } from 'react-native';
-import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native';
+import { NavigationContainer, NavigationContainerRef, useNavigation } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
@@ -69,6 +69,7 @@ const Tab = createBottomTabNavigator<TabParamList>();
 function TabButton({ children, onPress, style, tabName }: any) {
   const scale   = useRef(new Animated.Value(1)).current;
   const opacity = useRef(new Animated.Value(1)).current;
+  const navigation = useNavigation<any>();
 
   // Pulsa 3x quando o evento alarm_tab_pulse é emitido e este é o botão de Alarmes
   useEffect(() => {
@@ -100,6 +101,13 @@ function TabButton({ children, onPress, style, tabName }: any) {
         Animated.timing(opacity, { toValue: 1, duration: 150, useNativeDriver: true }),
       ]),
     ]).start();
+
+    if (tabName === 'Conquistas') {
+      // Sempre abre o paywall ao clicar em Conquistas
+      navigation.navigate('Paywall');
+      return;
+    }
+
     onPress?.();
   };
 

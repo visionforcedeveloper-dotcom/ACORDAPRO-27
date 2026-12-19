@@ -15,6 +15,7 @@ import { useState, useEffect, useRef } from 'react';
 import { fonts } from '../../src/theme';
 import { useMissionStore } from '../../src/store/missionStore';
 import { useTranslation } from '../../src/i18n';
+import { hasAccess } from '../../src/services/trialService';
 
 const MASCOT_NORMAL = require('../../assets/acordapro-assets-png/mascot-normal.png');
 
@@ -115,6 +116,11 @@ export default function AlarmsScreen() {
     const alarm = alarms.find((a) => a.id === id);
     if (!alarm) return;
     const wasEnabled = alarm.enabled;
+    // Se tentar ATIVAR, verifica se tem acesso
+    if (!wasEnabled) {
+      const access = await hasAccess();
+      if (!access) { navigation.navigate('Paywall'); return; }
+    }
     toggleAlarm(id);
     if (wasEnabled) await cancelAlarm(id);
     else await scheduleAlarm({ ...alarm, enabled: true });
