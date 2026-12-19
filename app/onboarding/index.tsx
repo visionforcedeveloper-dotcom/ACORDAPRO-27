@@ -458,30 +458,6 @@ export default function OnboardingScreen() {
     switch (id) {
       case 'intro1': return <SlideIntro1 key={id} onNext={goNext} slideH={h} />;
       case 'intro2': return <SlideIntro2 key={id} onNext={goNext} slideH={h} />;
-      case 'quiz1':  return (
-        <SlideQuiz key={id} slideH={h} question={t('onboarding.quiz1')} options={[
-          { id: 'a', label: t('onboarding.quiz1_a'), icon: 'star-outline' },
-          { id: 'b', label: t('onboarding.quiz1_b'), icon: 'sunny-outline' },
-          { id: 'c', label: t('onboarding.quiz1_c'), icon: 'cloud-outline' },
-          { id: 'd', label: t('onboarding.quiz1_d'), icon: 'partly-sunny-outline' },
-        ]} onNext={goNext} />
-      );
-      case 'quiz2': return (
-        <SlideQuiz key={id} slideH={h} question={t('onboarding.quiz2')} options={[
-          { id: 'a', label: t('onboarding.quiz2_a'), icon: 'briefcase-outline' },
-          { id: 'b', label: t('onboarding.quiz2_b'), icon: 'book-outline' },
-          { id: 'c', label: t('onboarding.quiz2_c'), icon: 'barbell-outline' },
-          { id: 'd', label: t('onboarding.quiz2_d'), icon: 'sunny-outline' },
-        ]} onNext={goNext} />
-      );
-      case 'quiz3': return (
-        <SlideQuiz key={id} slideH={h} question={t('onboarding.quiz3')} options={[
-          { id: 'a', label: t('onboarding.quiz3_a'), icon: 'checkmark-circle-outline' },
-          { id: 'b', label: t('onboarding.quiz3_b'), icon: 'moon-outline' },
-          { id: 'c', label: t('onboarding.quiz3_c'), icon: 'bed-outline' },
-          { id: 'd', label: t('onboarding.quiz3_d'), icon: 'skull-outline' },
-        ]} onNext={goNext} />
-      );
       case 'welcome':  return <SlideWelcome key={id} slideH={h} onNext={() => { trackAppSession().catch(() => {}); goNext(); }} />;
       case 'perm_ios': return <SlideIosPermission key={id} slideH={h} onNext={goNext} />;
       case 'perm1':    return <SlidePermission key={id} slideH={h} title={t('onboarding.permAlarm')} why={t('onboarding.permAlarmWhy')} icon="alarm-outline" permKey="exactAlarm" onNext={goNext} />;
