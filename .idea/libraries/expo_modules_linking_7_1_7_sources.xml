@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="expo.modules.linking-7.1.7-sources">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/node_modules/expo-auth-session/node_modules/expo-linking/local-maven-repo/host/exp/exponent/expo.modules.linking/7.1.7/expo.modules.linking-7.1.7-sources.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

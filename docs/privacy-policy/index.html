@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidade — AcordaPro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      line-height: 1.7;
+    }
+    header {
+      background: #000;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    header h1 { font-size: 28px; color: #fff; font-weight: 700; margin-bottom: 4px; }
+    header p  { font-size: 14px; color: rgba(255,255,255,0.6); }
+    .container { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 32px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    h2 {
+      font-size: 17px; font-weight: 700; color: #000;
+      margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    p  { font-size: 15px; color: #3c3c43; margin-bottom: 10px; }
+    ul { padding-left: 20px; margin-bottom: 10px; }
+    li { font-size: 15px; color: #3c3c43; margin-bottom: 6px; }
+    a  { color: #0a84ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .app-name { color: #0a84ff; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      background: #0a84ff15;
+      color: #0a84ff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #8e8e93;
+      padding: 32px 24px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>⏰ AcordaPro</h1>
+  <p>Política de Privacidade</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+    <span class="badge">Última atualização: Outubro de 2026</span>
+    <h2>Sobre este documento</h2>
+    <p>
+      Esta Política de Privacidade descreve como o <span class="app-name">AcordaPro</span>
+      (desenvolvido por Joao Vitor de Carvalho da Costa, disponível na Apple App Store e Google Play Store
+      sob o identificador <strong>com.acordapro.app</strong>) coleta, usa e protege suas informações pessoais.
+    </p>
+    <p>
+      Ao usar o AcordaPro, você concorda com os termos desta política.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1. Informações que coletamos</h2>
+    <p>O AcordaPro coleta apenas as informações estritamente necessárias:</p>
+    <ul>
+      <li><strong>Configurações de alarme:</strong> horários, missões, repetições e preferências, armazenados localmente no dispositivo.</li>
+      <li><strong>Dados de uso anônimos:</strong> informações agregadas sobre como o app é utilizado, para melhorias.</li>
+      <li><strong>Informações de assinatura:</strong> processadas pelo RevenueCat para gerenciar assinaturas Premium (via Apple App Store ou Google Play).</li>
+    </ul>
+    <p>Não coletamos nome, e-mail ou dados pessoais identificáveis sem consentimento explícito.</p>
+  </div>
+
+  <div class="card">
+    <h2>2. Como usamos suas informações</h2>
+    <ul>
+      <li>Fazer seus alarmes tocarem no horário configurado.</li>
+      <li>Sincronizar configurações entre seus dispositivos.</li>
+      <li>Processar e verificar assinaturas Premium.</li>
+      <li>Melhorar a funcionalidade e experiência do app.</li>
+    </ul>
+    <p>Não vendemos, alugamos ou compartilhamos suas informações com terceiros para fins comerciais.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Permissões do dispositivo</h2>
+    <ul>
+      <li><strong>Câmera:</strong> usada apenas para a missão de foto (tirar foto para desligar o alarme). As fotos não são armazenadas nem enviadas.</li>
+      <li><strong>Microfone:</strong> usado apenas para funcionalidades de monitoramento de sono, quando ativado pelo usuário.</li>
+      <li><strong>Localização:</strong> usada para exibir informações climáticas da sua cidade na tela Manhã, quando permitida.</li>
+      <li><strong>Notificações:</strong> necessárias para disparar alarmes e lembretes no horário correto.</li>
+      <li><strong>Alarmes exatos (Android):</strong> necessários para garantir que o alarme toque exatamente no horário configurado.</li>
+      <li><strong>Execução em segundo plano:</strong> necessária para manter o app ativo e garantir que alarmes disparem mesmo com a tela bloqueada.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4. Assinaturas e pagamentos</h2>
+    <p>
+      O AcordaPro oferece uma assinatura Premium gerenciada pelo <strong>RevenueCat</strong>.
+      Os pagamentos são processados exclusivamente pela Apple App Store ou Google Play Store.
+      Não armazenamos dados de cartão de crédito ou informações de pagamento.
+    </p>
+    <p>
+      As assinaturas são renovadas automaticamente, salvo cancelamento com pelo menos 24 horas de antecedência
+      nas configurações da sua loja (App Store ou Google Play).
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>5. Armazenamento e segurança</h2>
+    <p>
+      Seus dados de alarme são armazenados localmente no dispositivo. Quando sincronizados,
+      utilizamos o <strong>Supabase</strong> com criptografia em trânsito (HTTPS/TLS) e em repouso.
+    </p>
+    <p>
+      Adotamos práticas de segurança padrão do setor para proteger suas informações contra
+      acesso não autorizado, alteração, divulgação ou destruição.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>6. Seus direitos</h2>
+    <p>Você tem o direito de:</p>
+    <ul>
+      <li>Apagar todos os seus dados locais nas Configurações → Gerenciar conta → Redefinir Todos os Dados.</li>
+      <li>Solicitar a exclusão completa da conta enviando e-mail para: <a href="mailto:joaovitorcosta069@gmail.com">joaovitorcosta069@gmail.com</a></li>
+      <li>Cancelar sua assinatura a qualquer momento pelas configurações da App Store ou Google Play.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>7. Crianças</h2>
+    <p>
+      O AcordaPro não é direcionado a crianças menores de 13 anos. Não coletamos
+      intencionalmente informações de crianças.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>8. Alterações nesta política</h2>
+    <p>
+      Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos sobre
+      mudanças significativas através do aplicativo ou por e-mail, quando disponível.
+      O uso continuado do app após alterações constitui aceitação da política atualizada.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>9. Contato</h2>
+    <p>
+      <strong>Desenvolvedor:</strong> Joao Vitor de Carvalho da Costa<br />
+      <strong>App:</strong> AcordaPro (com.acordapro.app)<br />
+      <strong>E-mail:</strong> <a href="mailto:joaovitorcosta069@gmail.com">joaovitorcosta069@gmail.com</a>
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  &copy; 2026 AcordaPro · Joao Vitor de Carvalho da Costa · com.acordapro.app
+</footer>
+
+</body>
+</html>

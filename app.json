@@ -1,0 +1,153 @@
+{
+  "expo": {
+    "name": "AcordaPro",
+    "slug": "despertapro",
+    "version": "4.8.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo-acordapro.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#080c14"
+    },
+    "scheme": "acordapro",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.acordapro.app",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio",
+          "fetch",
+          "remote-notification"
+        ],
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSSupportsLiveActivities": true,
+        "NSAlarmKitUsageDescription": "O AcordaPro usa alarmes para ajudar você a acordar no horário programado.",
+        "NSUserNotificationUsageDescription": "O AcordaPro precisa enviar notificações para disparar seus alarmes no horário configurado.",
+        "NSMicrophoneUsageDescription": "Precisamos do microfone para rastrear o ronco.",
+        "NSCameraUsageDescription": "Precisamos da câmera para a missão de foto.",
+        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para mostrar o clima da sua cidade."
+      },
+      "buildNumber": "229"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logo-acordapro.png",
+        "backgroundColor": "#080c14"
+      },
+      "package": "com.acordapro.app",
+      "versionCode": 106,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "RECORD_AUDIO",
+        "RECEIVE_BOOT_COMPLETED",
+        "SCHEDULE_EXACT_ALARM",
+        "USE_EXACT_ALARM",
+        "VIBRATE",
+        "WAKE_LOCK",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "USE_FULL_SCREEN_INTENT",
+        "DISABLE_KEYGUARD",
+        "POST_NOTIFICATIONS",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.RECEIVE_BOOT_COMPLETED",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.USE_FULL_SCREEN_INTENT",
+        "android.permission.WAKE_LOCK",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.DISABLE_KEYGUARD",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "16.4"
+          },
+          "android": {
+            "newArchEnabled": false
+          }
+        }
+      ],
+      "./plugins/withDeploymentTarget",
+      "./plugins/withAppDelegateAlarmSound",
+      "./plugins/withConvertSoundsToCaf",
+      "./plugins/withIosAlarmModule",
+      "./plugins/withPoseDetection",
+      "./plugins/withAlarmWidget",
+      [
+        "expo-notifications",
+        {
+          "sounds": [
+            "./assets/sons/alarm_clock_short.mp3",
+            "./assets/sons/alarm_clock.mp3",
+            "./assets/sons/alarm.mp3",
+            "./assets/sons/alarme.mp3",
+            "./assets/sons/Aarme de Relogio.mp3",
+            "./assets/sons/Alarme Apito.mp3",
+            "./assets/sons/Alarme Digital.mp3",
+            "./assets/sons/Alarme Louco.mp3",
+            "./assets/sons/alerta_perigo.mp3",
+            "./assets/sons/bagunca_alarmes.mp3",
+            "./assets/sons/batidas.mp3",
+            "./assets/sons/Buzina de carro.mp3",
+            "./assets/sons/despertador_americano.mp3",
+            "./assets/sons/funny_alarme.mp3",
+            "./assets/sons/Galinha.mp3",
+            "./assets/sons/perigo.mp3",
+            "./assets/sons/sirene.mp3",
+            "./assets/sons/Trompete 01.mp3",
+            "./assets/sons/SOM DO GALO.mp3",
+            "./assets/sons/SOM DO GALO 02.mp3"
+          ],
+          "android": {
+            "icon": "./assets/logo-acordapro.png",
+            "color": "#0a84ff"
+          }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Precisamos da câmera para a missão de foto."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Precisamos do microfone para rastrear o ronco."
+        }
+      ],
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Precisamos da sua localização para mostrar o clima da sua cidade.",
+          "locationWhenInUsePermission": "Precisamos da sua localização para mostrar o clima da sua cidade."
+        }
+      ],
+      "expo-font",
+      "expo-localization"
+    ],
+    "owner": "visionforce7",
+    "extra": {
+      "eas": {
+        "projectId": "f577a59e-9aa2-45a9-8792-6709ef339ab2"
+      }
+    }
+  }
+}
