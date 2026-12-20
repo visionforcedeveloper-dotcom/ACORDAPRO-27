@@ -9,7 +9,6 @@ import { useOnboardingStore } from './src/store/onboardingStore';
 import { useThemeStore } from './src/store/themeStore';
 import { requestNotificationPermissions } from './src/services/alarmService';
 import { requestAlarmPermissions } from './src/services/alarmPermissions';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export default function App() {
   const loadAlarms = useAlarmStore((s) => s.loadAlarms);
@@ -18,9 +17,6 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      // TEMP: resetar onboarding para testar — remover antes do build
-      await AsyncStorage.removeItem('@acordapro:onboarding');
-
       // Dados essenciais primeiro — navegação depende disso
       await checkCompleted();
       await loadAlarms();
