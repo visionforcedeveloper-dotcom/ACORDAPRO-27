@@ -153,7 +153,7 @@ export default function PaywallScreen() {
             </View>
 
             {/* Titulo */}
-            <AppText style={s.title}>Acorde com{'\n'}superpoderes 💪</AppText>
+            <AppText style={s.title}>Acorde com{'\n'}superpoderes</AppText>
             <AppText style={s.subtitle}>
               Desbloqueie tudo e nunca mais dependa de um alarme fraco.
             </AppText>
