@@ -37,11 +37,11 @@ const MOCK_PLANS = [
 ];
 
 const FEATURES = [
-  { icon: 'alarm',              label: 'Alarmes ilimitados',            sub: 'Crie quantos quiser'         },
-  { icon: 'flash',              label: 'Todas as missoes',              sub: 'Desbloqueie o arsenal todo'  },
-  { icon: 'musical-notes',      label: 'Todos os sons',                 sub: 'Mais de 20 sons de alarme'   },
-  { icon: 'shield-checkmark',   label: 'Sem anuncios',                  sub: 'Experiencia limpa'           },
-  { icon: 'analytics',          label: 'Relatorios',                    sub: 'Acompanhe seu progresso'     },
+  { icon: 'checkmark-circle', label: 'Alarmes ilimitados'              },
+  { icon: 'checkmark-circle', label: 'Todas as missoes desbloqueadas'  },
+  { icon: 'checkmark-circle', label: 'Todos os sons de alarme'         },
+  { icon: 'checkmark-circle', label: 'Sem anuncios'                    },
+  { icon: 'checkmark-circle', label: 'Relatorios e estatisticas'       },
 ];
 
 export default function PaywallScreen() {
@@ -166,17 +166,11 @@ export default function PaywallScreen() {
             </AppText>
 
             {/* Features */}
-            <View style={s.featureContainer}>
-              {FEATURES.map((f, i) => (
-                <View key={f.label} style={[s.featureRow, i < FEATURES.length - 1 && s.featureRowBorder]}>
-                  <View style={s.featureIconWrap}>
-                    <Ionicons name={f.icon as any} size={18} color={PRIMARY} />
-                  </View>
-                  <View style={s.featureTexts}>
-                    <AppText style={s.featureLabel}>{f.label}</AppText>
-                    <AppText style={s.featureSub}>{f.sub}</AppText>
-                  </View>
+            <View style={s.featureList}>
+              {FEATURES.map((f) => (
+                <View key={f.label} style={s.featureRow}>
                   <Ionicons name="checkmark-circle" size={20} color={GREEN} />
+                  <AppText style={s.featureText}>{f.label}</AppText>
                 </View>
               ))}
             </View>
@@ -300,20 +294,9 @@ const s = StyleSheet.create({
   title:    { fontSize: 32, fontFamily: fonts.bold, color: TEXT, textAlign: 'center', lineHeight: 40, marginTop: 20 },
   subtitle: { fontSize: 15, fontFamily: fonts.regular, color: TEXT2, textAlign: 'center', marginTop: 10, marginBottom: 28, lineHeight: 22 },
 
-  featureContainer: {
-    backgroundColor: CARD,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: BORDER,
-    marginBottom: 28,
-    overflow: 'hidden',
-  },
-  featureRow:       { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
-  featureRowBorder: { borderBottomWidth: 1, borderBottomColor: BORDER },
-  featureIconWrap:  { width: 36, height: 36, borderRadius: 10, backgroundColor: PRIMARY + '20', alignItems: 'center', justifyContent: 'center' },
-  featureTexts:     { flex: 1 },
-  featureLabel:     { fontSize: 14, fontFamily: fonts.bold,    color: TEXT  },
-  featureSub:       { fontSize: 12, fontFamily: fonts.regular, color: TEXT2, marginTop: 1 },
+  featureList: { gap: 10, marginBottom: 28 },
+  featureRow:  { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  featureText: { fontSize: 15, fontFamily: fonts.regular, color: TEXT },
 
   plansTitle: { fontSize: 16, fontFamily: fonts.bold, color: TEXT, marginBottom: 12 },
   noPlans:    { fontSize: 14, fontFamily: fonts.regular, color: TEXT2, textAlign: 'center', marginVertical: 24 },
