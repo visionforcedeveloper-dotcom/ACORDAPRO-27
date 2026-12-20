@@ -289,14 +289,14 @@ const s = StyleSheet.create({
     paddingHorizontal: 14, paddingVertical: 6, borderRadius: 20,
     marginTop: 8,
   },
-  badgeText: { fontSize: 11, fontFamily: fonts.bold, color: GOLD, letterSpacing: 1 },
+  badgeText: { fontSize: 11, fontFamily: fonts.nBold, color: GOLD, letterSpacing: 1.5 },
 
-  title:    { fontSize: 32, fontFamily: fonts.bold, color: TEXT, textAlign: 'center', lineHeight: 40, marginTop: 20 },
-  subtitle: { fontSize: 15, fontFamily: fonts.regular, color: TEXT2, textAlign: 'center', marginTop: 10, marginBottom: 28, lineHeight: 22 },
+  title:    { fontSize: 36, fontFamily: fonts.nBlack, color: TEXT, textAlign: 'center', lineHeight: 44, marginTop: 20, letterSpacing: -0.5 },
+  subtitle: { fontSize: 15, fontFamily: fonts.nRegular, color: TEXT2, textAlign: 'center', marginTop: 10, marginBottom: 28, lineHeight: 22 },
 
   featureList: { gap: 10, marginBottom: 28 },
   featureRow:  { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  featureText: { fontSize: 15, fontFamily: fonts.regular, color: TEXT },
+  featureText: { fontSize: 15, fontFamily: fonts.nSemibold, color: TEXT },
 
   plansTitle: { fontSize: 16, fontFamily: fonts.bold, color: TEXT, marginBottom: 12 },
   noPlans:    { fontSize: 14, fontFamily: fonts.regular, color: TEXT2, textAlign: 'center', marginVertical: 24 },
@@ -339,7 +339,7 @@ const s = StyleSheet.create({
   },
   ctaBtnDisabled: { opacity: 0.5 },
   ctaInner:  { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  ctaText:   { fontSize: 18, fontFamily: fonts.bold, color: '#fff' },
+  ctaText:   { fontSize: 18, fontFamily: fonts.nBold, color: '#fff' },
 
   restoreBtn:  { alignItems: 'center', paddingVertical: 4 },
   restoreText: { fontSize: 13, fontFamily: fonts.regular, color: TEXT2 },
