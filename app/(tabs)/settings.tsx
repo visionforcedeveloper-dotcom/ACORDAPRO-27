@@ -13,6 +13,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { fonts } from '../../src/theme';
 import Toggle from '../../src/components/Toggle';
 import Constants from 'expo-constants';
+import { useAlarmStore } from '../../src/store/alarmStore';
+import { useOnboardingStore } from '../../src/store/onboardingStore';
+import { cancelAlarm } from '../../src/services/alarmService';
 
 type Nav = StackNavigationProp<RootStackParamList>;
 
@@ -109,7 +112,9 @@ function Card({ children }: { children: React.ReactNode }) {
 
 // ─── Tela ─────────────────────────────────────────────────────────────────────
 export default function SettingsScreen() {
-  const navigation = useNavigation<Nav>();
+  const navigation    = useNavigation<Nav>();
+  const { alarms }    = useAlarmStore();
+  const { setCompleted } = useOnboardingStore();
   const [camPerm,   setCamPerm]   = useState(false);
   const [notifPerm, setNotifPerm] = useState(false);
   const [soundEnabled,    setSoundEnabled]    = useState(true);
@@ -147,12 +152,22 @@ export default function SettingsScreen() {
 
   const handleClearData = () => Alert.alert(
     'Redefinir todos os dados',
-    'Todos os alarmes serão apagados permanentemente. Esta ação não pode ser desfeita.',
+    'Todos os alarmes e dados do app serao apagados permanentemente. Esta acao nao pode ser desfeita.',
     [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Redefinir', style: 'destructive', onPress: async () => {
-        await AsyncStorage.clear();
-        Alert.alert('Feito', 'Dados apagados. Reinicie o app.');
+        try {
+          // 1. Cancela todos os alarmes agendados
+          for (const alarm of alarms) {
+            await cancelAlarm(alarm.id).catch(() => {});
+          }
+          // 2. Limpa todo o AsyncStorage
+          await AsyncStorage.clear();
+          // 3. Redireciona para o onboarding
+          navigation.reset({ index: 0, routes: [{ name: 'Onboarding' }] });
+        } catch {
+          Alert.alert('Erro', 'Nao foi possivel apagar os dados. Tente novamente.');
+        }
       }},
     ]
   );
