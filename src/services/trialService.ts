@@ -1,24 +1,31 @@
 /**
  * trialService.ts
  *
- * Controla o período gratuito do AcordaPro.
+ * Regras de acesso do AcordaPro:
  *
- * DEMO_MODE = true → app totalmente desbloqueado (para gravações/demos).
- * DEMO_MODE = false → comportamento normal com paywall.
+ * - Usuario FREE: pode visualizar o app, mas nao pode ativar ou salvar alarmes.
+ *   Qualquer tentativa de ativar/salvar abre o paywall.
+ *
+ * - Apos 3 dias de uso sem assinar: paywall aparece automaticamente ao abrir o app.
+ *
+ * - Usuario PRO (assinatura ativa via RevenueCat): acesso total.
+ *
+ * DEMO_MODE = true → app totalmente desbloqueado (para gravacoes/demos).
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Purchases from 'react-native-purchases';
 
-// ─── Modo demo ─────────────────────────────────────────────────────────────
-// true  = app 100% desbloqueado (para gravações, screenshots, demos)
-// false = comportamento normal com trial de 24h e paywall
+// ─── Modo demo ──────────────────────────────────────────────────────────────
+// true  = app 100% desbloqueado (gravacoes, screenshots, demos)
+// false = comportamento normal com paywall
 const DEMO_MODE = false;
-// ───────────────────────────────────────────────────────────────────────────
+// ────────────────────────────────────────────────────────────────────────────
 
-const INSTALL_DATE_KEY  = '@acordapro:install_date';
-const TRIAL_HOURS       = 72; // 3 dias grátis
+const INSTALL_DATE_KEY = '@acordapro:install_date';
+const DAYS_BEFORE_FORCED_PAYWALL = 3; // dias ate exibir paywall automatico
 
+// Registra a data de instalacao (chamado uma vez no onboarding)
 export async function initTrialTracking(): Promise<void> {
   if (DEMO_MODE) return;
   try {
@@ -37,19 +44,14 @@ export async function getInstallDate(): Promise<Date | null> {
   } catch { return null; }
 }
 
-export async function getHoursSinceInstall(): Promise<number> {
+export async function getDaysSinceInstall(): Promise<number> {
   if (DEMO_MODE) return 0;
   const installDate = await getInstallDate();
   if (!installDate) return 0;
-  return (Date.now() - installDate.getTime()) / (1000 * 60 * 60);
+  return (Date.now() - installDate.getTime()) / (1000 * 60 * 60 * 24);
 }
 
-export async function isTrialExpired(): Promise<boolean> {
-  if (DEMO_MODE) return false;
-  const hours = await getHoursSinceInstall();
-  return hours >= TRIAL_HOURS;
-}
-
+// Verifica se o usuario tem assinatura ativa no RevenueCat
 export async function isUserPro(): Promise<boolean> {
   if (DEMO_MODE) return true;
   try {
@@ -64,22 +66,26 @@ export async function isUserPro(): Promise<boolean> {
   } catch { return false; }
 }
 
-export async function shouldShowPaywall(): Promise<boolean> {
-  if (DEMO_MODE) return false;
-  try {
-    const [expired, pro] = await Promise.all([isTrialExpired(), isUserPro()]);
-    return expired && !pro;
-  } catch { return false; }
-}
-
 /**
- * Retorna true se o usuário tem acesso (trial ativo ou assinatura PRO).
- * Use esta função para bloquear funcionalidades pagas.
+ * Retorna true se o usuario pode ativar/salvar alarmes.
+ * Apenas usuarios com assinatura PRO ativa podem.
+ * Usuarios FREE sempre veem o paywall ao tentar usar funcionalidades pagas.
  */
 export async function hasAccess(): Promise<boolean> {
   if (DEMO_MODE) return true;
   try {
-    const [expired, pro] = await Promise.all([isTrialExpired(), isUserPro()]);
-    return !expired || pro;
-  } catch { return true; }
+    return await isUserPro();
+  } catch { return false; }
+}
+
+/**
+ * Retorna true se deve exibir o paywall automaticamente ao abrir o app.
+ * Isso acontece apos 3 dias de uso sem assinatura.
+ */
+export async function shouldShowPaywall(): Promise<boolean> {
+  if (DEMO_MODE) return false;
+  try {
+    const [days, pro] = await Promise.all([getDaysSinceInstall(), isUserPro()]);
+    return days >= DAYS_BEFORE_FORCED_PAYWALL && !pro;
+  } catch { return false; }
 }
