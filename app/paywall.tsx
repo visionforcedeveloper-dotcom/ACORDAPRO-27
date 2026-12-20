@@ -32,9 +32,8 @@ const MASCOT = require('../assets/acordapro-assets-png/mascot-celebrating.png');
 
 // Planos mockados para exibir no Expo Go (RevenueCat nao funciona no Expo Go)
 const MOCK_PLANS = [
-  { identifier: 'annual',  packageType: 'ANNUAL',  product: { priceString: 'R$ 49,90', title: 'Anual'   } },
-  { identifier: 'monthly', packageType: 'MONTHLY', product: { priceString: 'R$ 14,90', title: 'Mensal'  } },
-  { identifier: 'weekly',  packageType: 'WEEKLY',  product: { priceString: 'R$  5,90', title: 'Semanal' } },
+  { identifier: 'annual',  packageType: 'ANNUAL',  product: { priceString: 'R$ 49,90', title: 'Anual'  } },
+  { identifier: 'monthly', packageType: 'MONTHLY', product: { priceString: 'R$ 14,90', title: 'Mensal' } },
 ];
 
 const FEATURES = [
