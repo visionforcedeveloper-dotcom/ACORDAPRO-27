@@ -30,11 +30,12 @@ const TEXT2    = 'rgba(235,235,245,0.6)';
 
 const MASCOT = require('../assets/acordapro-assets-png/mascot-celebrating.png');
 
-const ORIGINAL_PRICES: Record<string, string> = {
-  ANNUAL:  'R$ 119,90',
-  MONTHLY: 'R$ 79,90',
-  WEEKLY:  'R$ 29,90',
-};
+// Planos mockados para exibir no Expo Go (RevenueCat nao funciona no Expo Go)
+const MOCK_PLANS = [
+  { identifier: 'annual',  packageType: 'ANNUAL',  product: { priceString: 'R$ 49,90', title: 'Anual'   } },
+  { identifier: 'monthly', packageType: 'MONTHLY', product: { priceString: 'R$ 14,90', title: 'Mensal'  } },
+  { identifier: 'weekly',  packageType: 'WEEKLY',  product: { priceString: 'R$  5,90', title: 'Semanal' } },
+];
 
 const FEATURES = [
   { icon: 'alarm',              label: 'Alarmes ilimitados'           },
@@ -58,11 +59,19 @@ export default function PaywallScreen() {
   useEffect(() => {
     trackEvent('paywall_viewed', {});
     getCurrentOffering().then((o) => {
-      setOffering(o);
       if (o?.availablePackages?.length) {
+        setOffering(o);
         const annual = o.availablePackages.find((p) => p.packageType === 'ANNUAL');
         setSelected(annual ?? o.availablePackages[0]);
+      } else {
+        // Expo Go ou RevenueCat indisponivel — usa planos mockados
+        setOffering({ availablePackages: MOCK_PLANS } as any);
+        setSelected(MOCK_PLANS[0] as any);
       }
+      setLoading(false);
+    }).catch(() => {
+      setOffering({ availablePackages: MOCK_PLANS } as any);
+      setSelected(MOCK_PLANS[0] as any);
       setLoading(false);
     });
     Animated.parallel([
@@ -182,8 +191,11 @@ export default function PaywallScreen() {
               <View style={s.plans}>
                 {offering.availablePackages.map((pkg) => {
                   const isSel    = selected?.identifier === pkg.identifier;
-                  const original = ORIGINAL_PRICES[pkg.packageType] ?? null;
                   const isAnnual = pkg.packageType === 'ANNUAL';
+                  const originalMap: Record<string, string> = {
+                    ANNUAL: 'R$ 119,90', MONTHLY: 'R$ 79,90', WEEKLY: 'R$ 29,90',
+                  };
+                  const original = originalMap[pkg.packageType] ?? null;
                   return (
                     <TouchableOpacity
                       key={pkg.identifier}
