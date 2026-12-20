@@ -151,9 +151,8 @@ export default function PaywallScreen() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.scroll}>
           <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
 
-            {/* Mascote + badge */}
+            {/* Badge */}
             <View style={s.heroSection}>
-              <Image source={MASCOT} style={s.mascot} resizeMode="contain" />
               <View style={s.badge}>
                 <Ionicons name="star" size={12} color={GOLD} />
                 <AppText style={s.badgeText}>ACORDAPRO PREMIUM</AppText>
