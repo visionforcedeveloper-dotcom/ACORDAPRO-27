@@ -38,6 +38,18 @@ export default function App() {
     Nunito_900Black,
   });
 
+  const [fontsReady, setFontsReady] = React.useState(false);
+
+  useEffect(() => {
+    // Timeout de segurança: após 3s mostra o app mesmo sem fontes
+    const timer = setTimeout(() => setFontsReady(true), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (fontsLoaded) setFontsReady(true);
+  }, [fontsLoaded]);
+
   useEffect(() => {
     (async () => {
       await checkCompleted();
@@ -62,7 +74,7 @@ export default function App() {
     })();
   }, []);
 
-  if (!fontsLoaded) {
+  if (!fontsReady) {
     return <View style={{ flex: 1, backgroundColor: '#080c14' }} />;
   }
 
