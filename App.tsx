@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Platform } from 'react-native';
+import { Platform, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -9,23 +9,43 @@ import { useOnboardingStore } from './src/store/onboardingStore';
 import { useThemeStore } from './src/store/themeStore';
 import { requestNotificationPermissions } from './src/services/alarmService';
 import { requestAlarmPermissions } from './src/services/alarmPermissions';
+import { useFonts } from 'expo-font';
+import {
+  Inter_300Light, Inter_400Regular, Inter_500Medium,
+  Inter_600SemiBold, Inter_700Bold, Inter_800ExtraBold,
+} from '@expo-google-fonts/inter';
+import {
+  Nunito_400Regular, Nunito_600SemiBold, Nunito_700Bold,
+  Nunito_800ExtraBold, Nunito_900Black,
+} from '@expo-google-fonts/nunito';
 
 export default function App() {
-  const loadAlarms = useAlarmStore((s) => s.loadAlarms);
+  const loadAlarms   = useAlarmStore((s) => s.loadAlarms);
   const { checkCompleted } = useOnboardingStore();
   const { darkMode, loadTheme } = useThemeStore();
 
+  const [fontsLoaded] = useFonts({
+    Inter_300Light,
+    Inter_400Regular,
+    Inter_500Medium,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    Inter_800ExtraBold,
+    Nunito_400Regular,
+    Nunito_600SemiBold,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
+    Nunito_900Black,
+  });
+
   useEffect(() => {
     (async () => {
-      // Dados essenciais primeiro — navegação depende disso
       await checkCompleted();
       await loadAlarms();
       await loadTheme();
 
-      // Serviços secundários em background — não bloqueiam a UI
       setTimeout(() => {
         try {
-          // RevenueCat só funciona em build nativo, não no Expo Go
           const Constants = require('expo-constants').default;
           const isExpoGo = Constants.appOwnership === 'expo';
           if (!isExpoGo) {
@@ -41,6 +61,10 @@ export default function App() {
       }, 300);
     })();
   }, []);
+
+  if (!fontsLoaded) {
+    return <View style={{ flex: 1, backgroundColor: '#080c14' }} />;
+  }
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
