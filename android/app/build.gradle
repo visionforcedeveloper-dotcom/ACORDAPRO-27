@@ -195,7 +195,7 @@ tasks.whenTaskAdded { task ->
         }
     }
 
-    // Hook 2: Patch AAB BundleConfig.pb + re-sign
+    // Hook 2: Patch AAB BundleConfig.pb
     if (task.name == 'bundleRelease') {
         task.doLast {
             def bundleDir = new File(buildDir, "outputs/bundle/release")
@@ -210,17 +210,6 @@ tasks.whenTaskAdded { task ->
                 exec { commandLine 'python3', patchScript, aabFile.absolutePath, patchedTmp.absolutePath }
                 aabFile.delete()
                 patchedTmp.renameTo(aabFile)
-
-                // Re-sign with the release keystore
-                println "16KB AAB: re-signing with jarsigner..."
-                exec {
-                    commandLine 'jarsigner',
-                        '-keystore', file('../../acordapro.keystore').absolutePath,
-                        '-storepass', 'c41bbe23bb0c039eb980b9c430a91dd5',
-                        '-keypass', '13e25db7ef254b70c8b11cb683f8621d',
-                        aabFile.absolutePath,
-                        'ce9a1c13734a3ea46df9c356f62b01fa'
-                }
 
                 println "16KB AAB: done"
             }
