@@ -467,8 +467,10 @@ export default function AppNavigator() {
 
   return (
     <NavigationContainer ref={navigationRef}>
-      {/* Sempre renderiza — nunca deixa tela preta.
-          Usa initialRouteName dinâmico após AsyncStorage carregar. */}
+      {/* Aguarda isLoading para evitar flash de tela errada */}
+      {isLoading ? (
+        <View style={{ flex: 1, backgroundColor: '#080c14' }} />
+      ) : (
       <Stack.Navigator
         initialRouteName={completed ? 'MainTabs' : 'Onboarding'}
         screenOptions={{
@@ -511,6 +513,7 @@ export default function AppNavigator() {
         <Stack.Screen name="Terms"      component={TermsScreen}           options={MODAL_OPTS} />
         <Stack.Screen name="Settings"   component={SettingsScreen}        options={MODAL_OPTS} />
       </Stack.Navigator>
+      )}
 
       {/* Modal bloqueante de atualização obrigatória */}
       {updateInfo?.required && (
