@@ -12,8 +12,8 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_SUPABASE_URL": "SUPABASE_URL_AQUI",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SUPABASE_ANON_KEY_AQUI",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://pyifkghbawjjlywgmhkh.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v1Su7Hsave7YF3eRha3xWA_Sis8my5A",
         "EXPO_PUBLIC_OPENAI_KEY": "OPENAI_KEY_AQUI"
       },
       "android": {
@@ -27,8 +27,8 @@
     },
     "apk": {
       "env": {
-        "EXPO_PUBLIC_SUPABASE_URL": "SUPABASE_URL_AQUI",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SUPABASE_ANON_KEY_AQUI",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://pyifkghbawjjlywgmhkh.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v1Su7Hsave7YF3eRha3xWA_Sis8my5A",
         "EXPO_PUBLIC_OPENAI_KEY": "OPENAI_KEY_AQUI"
       },
       "android": {
@@ -38,8 +38,8 @@
     },
     "production": {
       "env": {
-        "EXPO_PUBLIC_SUPABASE_URL": "SUPABASE_URL_AQUI",
-        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SUPABASE_ANON_KEY_AQUI",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://pyifkghbawjjlywgmhkh.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_v1Su7Hsave7YF3eRha3xWA_Sis8my5A",
         "EXPO_PUBLIC_OPENAI_KEY": "OPENAI_KEY_AQUI"
       },
       "android": {
