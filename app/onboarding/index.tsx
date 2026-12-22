@@ -9,7 +9,7 @@ import type { RootStackParamList } from '../../src/navigation/AppNavigator';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useOnboardingStore } from '../../src/store/onboardingStore';
-import { useAlarmStore, MissionType } from '../../src/store/alarmStore';
+import { MissionType } from '../../src/store/alarmStore';
 import { scheduleAlarm } from '../../src/services/alarmService';
 import AppText from '../../src/components/AppText';
 import { fonts } from '../../src/theme';
@@ -403,7 +403,6 @@ function SlideMission({ selected, onSelect, onFinish, slideH }: { selected: Miss
 export default function OnboardingScreen() {
   const navigation       = useNavigation<Nav>();
   const { setCompleted } = useOnboardingStore();
-  const addAlarm         = useAlarmStore((s) => s.addAlarm);
   const { t }            = useTranslation();
 
   const [hour,    setHour]    = useState(7);
@@ -426,21 +425,6 @@ export default function OnboardingScreen() {
       scrollRef.current?.scrollTo({ x: width * next, animated: true });
       setCurrent(next);
     } else {
-      const alarm = {
-        id: Date.now().toString(),
-        hour: 7, minute: 0,
-        label: 'Acordar cedo',
-        enabled: false,
-        repeatDays: [],
-        mission: 'math' as MissionType,
-        missionDifficulty: 'medium' as const,
-        snoozeEnabled: false,
-        snoozeMinutes: 5,
-        sound: DEFAULT_SOUND_ID,
-        vibrate: true,
-      };
-      addAlarm(alarm);
-      scheduleAlarm(alarm).catch(() => {});
       trackOnboarding('completed', true).catch(() => {});
       setCompleted();
       navigation.replace('MainTabs');
