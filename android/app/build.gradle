@@ -120,7 +120,6 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            signingConfig signingConfigs.release
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
@@ -131,8 +130,7 @@ android {
     }
     packagingOptions {
         jniLibs {
-            // false = empacota .so sem compressão → compatível com 16KB page size (Android 15+)
-            useLegacyPackaging false
+            useLegacyPackaging true
         }
         // Evita conflito de arquivos duplicados do MediaPipe / protobuf
         resources {
