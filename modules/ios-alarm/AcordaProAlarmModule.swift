@@ -171,7 +171,7 @@ class AcordaProPersistentPlayer: NSObject, AVAudioPlayerDelegate {
 
         let fileName = soundFileNameFor(soundId: soundId)
         let url = Bundle.main.url(forResource: fileName, withExtension: nil)
-               ?? Bundle.main.url(forResource: "alarm_clock_short", withExtension: "caf")
+               ?? Bundle.main.url(forResource: "Galinha", withExtension: "caf")
         guard let audioURL = url else {
             NSLog("[ACORDAPRO_AUDIO] ERRO — arquivo não encontrado: %@", fileName)
             return
@@ -249,28 +249,12 @@ class AcordaProPersistentPlayer: NSObject, AVAudioPlayerDelegate {
 
     func soundFileNameFor(soundId: String) -> String {
         switch soundId {
-        case "alarm_clock_short":                             return "alarm_clock_short.caf"
-        case "alarm_clock":                                   return "alarm_clock_short.caf"
-        case "alarm":                                         return "alarm.caf"
-        case "alarme":                                        return "alarme.caf"
-        case "alerta_perigo":                                 return "alerta_perigo.caf"
-        case "bagUnca_alarmes", "bagunca_alarmes":            return "bagunca_alarmes.caf"
-        case "batidas":                                       return "batidas.caf"
-        case "despertador_am", "despertador_americano":       return "despertador_americano.caf"
-        case "funny_alarme":                                  return "funny_alarme.caf"
-        case "perigo":                                        return "perigo.caf"
-        case "sirene":                                        return "sirene.caf"
-        case "galinha":                                       return "Galinha.caf"
-        case "aarme_de_relogio":                              return "Aarme-de-Relogio.caf"
-        case "alarme_apito":                                  return "Alarme-Apito.caf"
-        case "alarme_digital":                                return "Alarme-Digital.caf"
-        case "alarme_louco":                                  return "Alarme-Louco.caf"
-        case "buzina_de_carro":                               return "Buzina-de-carro.caf"
-        case "trompete_01":                                   return "Trompete-01.caf"
-        case "trompete_02":                                   return "Trompete-02.caf"
-        case "som_do_galo":                                   return "SOM-DO-GALO.caf"
-        case "som_do_galo_02":                                return "SOM-DO-GALO-02.caf"
-        default:                                              return "alarm_clock_short.caf"
+        case "alarme_humano":  return "Alarme-Humano.caf"
+        case "alarme_louco":   return "Alarme-Louco.caf"
+        case "emergencia":     return "Emergencia.caf"
+        case "galinha":        return "Galinha.caf"
+        case "perigo":         return "Perigo.caf"
+        default:               return "Galinha.caf"
         }
     }
 }

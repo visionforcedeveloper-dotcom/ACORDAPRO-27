@@ -172,7 +172,7 @@ class AlarmForegroundService : Service() {
 
         // Tenta tocar o som configurado pelo usuário (MP3 dos assets do React Native)
         // Os sons ficam em assets/sons/ dentro do APK após o build
-        val soundId = alarm?.sound ?: "alarm_clock"
+        val soundId = alarm?.sound ?: "galinha"
         val soundFileName = soundIdToFileName(soundId)
 
         try {
@@ -223,27 +223,12 @@ class AlarmForegroundService : Service() {
      */
     private fun soundIdToFileName(soundId: String): String {
         return when (soundId) {
-            "alarm_clock_short"                    -> "alarm_clock_short.mp3"
-            "alarm_clock"                          -> "alarm_clock.mp3"
-            "alarm"                                -> "alarm.mp3"
-            "alarme"                               -> "alarme.mp3"
-            "alerta_perigo"                        -> "alerta_perigo.mp3"
-            "bagUnca_alarmes", "bagunca_alarmes"   -> "bagunca_alarmes.mp3"
-            "batidas"                              -> "batidas.mp3"
-            "despertador_am", "despertador_americano" -> "despertador_americano.mp3"
-            "funny_alarme"                         -> "funny_alarme.mp3"
-            "perigo"                               -> "perigo.mp3"
-            "sirene"                               -> "sirene.mp3"
-            // ── Sons novos ──
-            "aarme_de_relogio"                     -> "Aarme de Relogio.mp3"
-            "alarme_apito"                         -> "Alarme Apito.mp3"
-            "alarme_digital"                       -> "Alarme Digital.mp3"
-            "alarme_louco"                         -> "Alarme Louco.mp3"
-            "buzina_de_carro"                      -> "Buzina de carro.mp3"
-            "galinha"                              -> "Galinha.mp3"
-            "trompete_01"                          -> "Trompete 01.mp3"
-            "trompete_02"                          -> "Trompete 02.mp3"
-            else                                   -> "alarm_clock.mp3"
+            "alarme_humano"  -> "Alarme Humano.mp3"
+            "alarme_louco"   -> "Alarme Louco.mp3"
+            "emergencia"     -> "Emergencia.mp3"
+            "galinha"        -> "Galinha.mp3"
+            "perigo"         -> "Perigo.mp3"
+            else             -> "Galinha.mp3"
         }
     }
 

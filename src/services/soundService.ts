@@ -29,30 +29,14 @@ export { hasIosAlarmModule as hasIosNativeAlarm };
 export type SoundOption = { id: string; label: string; file: any };
 
 export const SOUNDS: SoundOption[] = [
-  { id: 'alarm_clock_short',   label: 'Alarm Clock Short',     file: require('../../assets/sons/alarm_clock_short.mp3') },
-  { id: 'alarm_clock',         label: 'Alarm Clock',           file: require('../../assets/sons/alarm_clock.mp3') },
-  { id: 'alarm',               label: 'Alarm',                 file: require('../../assets/sons/alarm.mp3') },
-  { id: 'alarme',              label: 'Alarme',                file: require('../../assets/sons/alarme.mp3') },
-  { id: 'aarme_de_relogio',    label: 'Aarme de Relógio',      file: require('../../assets/sons/Aarme de Relogio.mp3') },
-  { id: 'alarme_apito',        label: 'Alarme Apito',          file: require('../../assets/sons/Alarme Apito.mp3') },
-  { id: 'alarme_digital',      label: 'Alarme Digital',        file: require('../../assets/sons/Alarme Digital.mp3') },
-  { id: 'alarme_louco',        label: 'Alarme Louco',          file: require('../../assets/sons/Alarme Louco.mp3') },
-  { id: 'alerta_perigo',       label: 'Alerta de Perigo',      file: require('../../assets/sons/alerta_perigo.mp3') },
-  { id: 'bagUnca_alarmes',     label: 'Bagunça de Alarmes',    file: require('../../assets/sons/bagunca_alarmes.mp3') },
-  { id: 'batidas',             label: 'Batidas',               file: require('../../assets/sons/batidas.mp3') },
-  { id: 'buzina_de_carro',     label: 'Buzina de Carro',       file: require('../../assets/sons/Buzina de carro.mp3') },
-  { id: 'despertador_am',      label: 'Despertador Americano', file: require('../../assets/sons/despertador_americano.mp3') },
-  { id: 'funny_alarme',        label: 'Funny Alarme',          file: require('../../assets/sons/funny_alarme.mp3') },
-  { id: 'galinha',             label: 'Galinha',               file: require('../../assets/sons/Galinha.mp3') },
-  { id: 'perigo',              label: 'Perigo',                file: require('../../assets/sons/perigo.mp3') },
-  { id: 'sirene',              label: 'Sirene',                file: require('../../assets/sons/sirene.mp3') },
-  { id: 'trompete_01',         label: 'Trompete 01',           file: require('../../assets/sons/Trompete 01.mp3') },
-  { id: 'trompete_02',         label: 'Trompete 02',           file: require('../../assets/sons/Trompete 02.mp3') },
-  { id: 'som_do_galo',         label: 'Som do Galo',           file: require('../../assets/sons/SOM DO GALO.mp3') },
-  { id: 'som_do_galo_02',      label: 'Som do Galo 02',        file: require('../../assets/sons/SOM DO GALO 02.mp3') },
+  { id: 'alarme_humano',   label: 'Alarme Humano',  file: require('../../assets/sons/Alarme Humano.mp3') },
+  { id: 'alarme_louco',    label: 'Alarme Louco',   file: require('../../assets/sons/Alarme Louco.mp3') },
+  { id: 'emergencia',      label: 'Emergência',     file: require('../../assets/sons/Emergencia.mp3') },
+  { id: 'galinha',         label: 'Galinha',        file: require('../../assets/sons/Galinha.mp3') },
+  { id: 'perigo',          label: 'Perigo',         file: require('../../assets/sons/Perigo.mp3') },
 ];
 
-export const DEFAULT_SOUND_ID = 'alarm_clock';
+export const DEFAULT_SOUND_ID = 'galinha';
 
 export function getSoundFile(soundId: string): any {
   return SOUNDS.find((s) => s.id === soundId)?.file ?? SOUNDS[1].file;

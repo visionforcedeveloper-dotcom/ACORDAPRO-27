@@ -24,28 +24,12 @@ const STRINGS_FILES = [
 ];
 
 const CAF_SOUNDS = [
-  'alarm.caf',
-  'alarme.caf',
-  'alarm_clock_short.caf',   // alarm_clock usa este fallback (sem alarm_clock.caf)
-  'alerta_perigo.caf',
-  'bagunca_alarmes.caf',
-  'batidas.caf',
-  'despertador_americano.caf',
-  'funny_alarme.caf',
-  'perigo.caf',
-  'sirene.caf',
-  'silent.caf',
-  // Sons com nomes normalizados (espaços → hífens)
-  'Aarme-de-Relogio.caf',
-  'Alarme-Apito.caf',
-  'Alarme-Digital.caf',
+  'Alarme-Humano.caf',
   'Alarme-Louco.caf',
-  'Buzina-de-carro.caf',
+  'Emergencia.caf',
   'Galinha.caf',
-  'Trompete-01.caf',
-  'Trompete-02.caf',
-  'SOM-DO-GALO.caf',
-  'SOM-DO-GALO-02.caf',
+  'Perigo.caf',
+  'silent.caf',
 ];
 
 // Estes arquivos foram consolidados dentro de AcordaProAlarmModule.swift.
