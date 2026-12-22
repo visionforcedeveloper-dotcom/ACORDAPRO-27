@@ -20,41 +20,20 @@ const SOUNDS_DIR = path.join(__dirname, '..', 'assets', 'sons');
 
 // Mapeamento mp3 → caf (todos os sons do app)
 const SOUND_FILES = [
-  'alarm_clock_short.mp3',
-  'alarm_clock.mp3',
-  'alarm.mp3',
-  'alarme.mp3',
-  'alerta_perigo.mp3',
-  'bagunca_alarmes.mp3',
-  'batidas.mp3',
-  'despertador_americano.mp3',
-  'funny_alarme.mp3',
-  'perigo.mp3',
-  'sirene.mp3',
-  'SOM DO GALO.mp3',
-  'SOM DO GALO 02.mp3',
-  'Aarme de Relogio.mp3',
-  'Alarme Apito.mp3',
-  'Alarme Digital.mp3',
+  'Alarme Humano.mp3',
   'Alarme Louco.mp3',
-  'Buzina de carro.mp3',
+  'Emergencia.mp3',
   'Galinha.mp3',
-  'Trompete 01.mp3',
-  'Trompete 02.mp3',
+  'Perigo.mp3',
 ];
 
 // Nomes de saída customizados (quando o .caf tem nome diferente do .mp3)
 const CAF_OUTPUT_NAME = {
-  'SOM DO GALO.mp3':       'SOM-DO-GALO.caf',
-  'SOM DO GALO 02.mp3':    'SOM-DO-GALO-02.caf',
-  'Aarme de Relogio.mp3':  'Aarme-de-Relogio.caf',
-  'Alarme Apito.mp3':      'Alarme-Apito.caf',
-  'Alarme Digital.mp3':    'Alarme-Digital.caf',
-  'Alarme Louco.mp3':      'Alarme-Louco.caf',
-  'Buzina de carro.mp3':   'Buzina-de-carro.caf',
-  'Galinha.mp3':           'Galinha.caf',
-  'Trompete 01.mp3':       'Trompete-01.caf',
-  'Trompete 02.mp3':       'Trompete-02.caf',
+  'Alarme Humano.mp3': 'Alarme-Humano.caf',
+  'Alarme Louco.mp3':  'Alarme-Louco.caf',
+  'Emergencia.mp3':    'Emergencia.caf',
+  'Galinha.mp3':       'Galinha.caf',
+  'Perigo.mp3':        'Perigo.caf',
 };
 
 module.exports = function withConvertSoundsToCaf(config) {
