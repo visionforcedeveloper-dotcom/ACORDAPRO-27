@@ -1,16 +1,13 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   View, TouchableOpacity, StyleSheet,
-  Modal, ScrollView, DeviceEventEmitter, Image,
+  Modal, ScrollView, Image,
 } from 'react-native';
 import AppText from './AppText';
 import { Ionicons } from '@expo/vector-icons';
 import { MissionType } from '../store/alarmStore';
 import { fonts } from '../theme';
-import { isUserPro } from '../services/trialService';
 import { useNavigation, useIsFocused } from '@react-navigation/native';
-
-const FREE_MISSIONS: MissionType[] = ['math', 'shake', 'write', 'memory'];
 const MASCOT = require('../../assets/acordapro-assets-png/mascot-welcome.png');
 
 // Mapeamento missão → imagem PNG
@@ -60,10 +57,6 @@ function getMission(type: MissionType) {
   return MISSIONS.find(m => m.type === type) ?? MISSIONS[MISSIONS.length - 1];
 }
 
-function isFree(type: MissionType): boolean {
-  return FREE_MISSIONS.includes(type) || type === 'none' || type === 'random';
-}
-
 const BG      = '#0d1117';
 const CARD    = '#161b27';
 const PRIMARY = '#2563eb';
@@ -76,29 +69,11 @@ export default function MissionSelector({
   onSelect: (m: MissionType) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const [pro, setPro]   = useState(false);
   const navigation      = useNavigation<any>();
   const isFocused       = useIsFocused();
   const current         = getMission(selected);
 
-  useEffect(() => {
-    isUserPro().then(setPro).catch(() => setPro(false));
-  }, [open, isFocused]);
-
-  useEffect(() => {
-    const sub = DeviceEventEmitter.addListener('pro_status_changed', () => {
-      isUserPro().then(setPro).catch(() => setPro(false));
-    });
-    return () => sub.remove();
-  }, []);
-
   const handleSelect = (m: MissionCard) => {
-    const locked = !pro && !isFree(m.type);
-    if (locked) {
-      setOpen(false);
-      setTimeout(() => navigation.navigate('Paywall'), 300);
-      return;
-    }
     onSelect(m.type);
     setOpen(false);
   };
@@ -134,39 +109,31 @@ export default function MissionSelector({
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.list}>
             {MISSIONS.map((m) => {
               const isSelected = selected === m.type;
-              const locked     = !pro && !isFree(m.type);
               const iconImg    = MISSION_ICONS[m.type] ?? MISSION_ICONS['none'];
 
               return (
                 <TouchableOpacity
                   key={m.type}
-                  style={[s.card, isSelected && s.cardSelected, locked && s.cardLocked]}
+                  style={[s.card, isSelected && s.cardSelected]}
                   onPress={() => handleSelect(m)}
                   activeOpacity={0.75}
                 >
                   {/* Ícone PNG */}
-                  <View style={[s.iconBox, locked && s.iconBoxLocked]}>
+                  <View style={s.iconBox}>
                     <Image source={iconImg} style={s.iconImg} resizeMode="contain" />
                   </View>
 
                   {/* Texto */}
                   <View style={{ flex: 1 }}>
-                    <AppText style={[s.cardTitle, locked && s.cardTitleLocked]}>{m.label}</AppText>
-                    <AppText style={[s.cardDesc, locked && s.cardDescLocked]}>{m.desc}</AppText>
+                    <AppText style={s.cardTitle}>{m.label}</AppText>
+                    <AppText style={s.cardDesc}>{m.desc}</AppText>
                   </View>
 
-                  {locked ? (
-                    <View style={s.lockBadge}>
-                      <Ionicons name="lock-closed" size={12} color="#888" />
-                      <AppText style={s.lockText}>PRO</AppText>
-                    </View>
-                  ) : (
-                    <Ionicons
-                      name="chevron-forward"
-                      size={16}
-                      color={isSelected ? PRIMARY : '#3a3a3c'}
-                    />
-                  )}
+                  <Ionicons
+                    name="chevron-forward"
+                    size={16}
+                    color={isSelected ? PRIMARY : '#3a3a3c'}
+                  />
                 </TouchableOpacity>
               );
             })}

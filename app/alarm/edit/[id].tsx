@@ -20,6 +20,7 @@ import SoundPicker from '../../../src/components/SoundPicker';
 import { DEFAULT_SOUND_ID } from '../../../src/services/soundService';
 import { REMINDER_OPTIONS } from '../../../src/services/reminderService';
 import { useTranslation } from '../../../src/i18n';
+import { hasAccess } from '../../../src/services/trialService';
 
 const BG      = '#0d1117';
 const CARD    = '#161b27';
@@ -163,7 +164,9 @@ function EditAlarmForm({ alarm, id, navigation, updateAlarm, deleteAlarm }: {
   const toggleDay = (day: RepeatDay) =>
     setRepeatDays((prev) => prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]);
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    const access = await hasAccess();
+    if (!access) { navigation.navigate('Paywall'); return; }
     const updated = {
       ...alarm, hour, minute, label, repeatDays, mission,
       snoozeEnabled, snoozeMinutes, vibrate, volume, sound,
