@@ -331,49 +331,22 @@ function buildUNContent(alarm: Alarm) {
 }
 
 function getSoundFile(soundId: string): any {
-  // iOS: usa .caf (compatível com AlarmKit e AVAudioPlayer)
-  // Android: usa .mp3
   if (Platform.OS === 'ios') {
     const files: Record<string, any> = {
-      alarm_clock_short:     require('../../assets/sons/alarm_clock_short.caf'),
-      alarm_clock:           require('../../assets/sons/alarm_clock_short.caf'),
-      alarm:                 require('../../assets/sons/alarm.caf'),
-      alarme:                require('../../assets/sons/alarme.caf'),
-      alerta_perigo:         require('../../assets/sons/alerta_perigo.caf'),
-      bagUnca_alarmes:       require('../../assets/sons/bagunca_alarmes.caf'),
-      bagunca_alarmes:       require('../../assets/sons/bagunca_alarmes.caf'),
-      batidas:               require('../../assets/sons/batidas.caf'),
-      despertador_am:        require('../../assets/sons/despertador_americano.caf'),
-      despertador_americano: require('../../assets/sons/despertador_americano.caf'),
-      funny_alarme:          require('../../assets/sons/funny_alarme.caf'),
-      perigo:                require('../../assets/sons/perigo.caf'),
-      sirene:                require('../../assets/sons/sirene.caf'),
-      galinha:               require('../../assets/sons/Galinha.caf'),
-      aarme_de_relogio:      require('../../assets/sons/Aarme-de-Relogio.caf'),
-      alarme_apito:          require('../../assets/sons/Alarme-Apito.caf'),
-      alarme_digital:        require('../../assets/sons/Alarme-Digital.caf'),
-      alarme_louco:          require('../../assets/sons/Alarme-Louco.caf'),
-      buzina_de_carro:       require('../../assets/sons/Buzina-de-carro.caf'),
-      trompete_01:           require('../../assets/sons/Trompete-01.caf'),
-      trompete_02:           require('../../assets/sons/Trompete-02.caf'),
-      som_do_galo:           require('../../assets/sons/SOM-DO-GALO.caf'),
-      som_do_galo_02:        require('../../assets/sons/SOM-DO-GALO-02.caf'),
+      alarme_humano: require('../../assets/sons/Alarme-Humano.caf'),
+      alarme_louco:  require('../../assets/sons/Alarme-Louco.caf'),
+      emergencia:    require('../../assets/sons/Emergencia.caf'),
+      galinha:       require('../../assets/sons/Galinha.caf'),
+      perigo:        require('../../assets/sons/Perigo.caf'),
     };
-    return files[soundId] ?? files['alarm_clock_short'];
+    return files[soundId] ?? files['galinha'];
   }
   const files: Record<string, any> = {
-    alarm_clock_short: require('../../assets/sons/alarm_clock_short.mp3'),
-    alarm_clock:       require('../../assets/sons/alarm_clock.mp3'),
-    alarm:             require('../../assets/sons/alarm.mp3'),
-    alarme:            require('../../assets/sons/alarme.mp3'),
-    alerta_perigo:     require('../../assets/sons/alerta_perigo.mp3'),
-    bagUnca_alarmes:   require('../../assets/sons/bagunca_alarmes.mp3'),
-    bagunca_alarmes:   require('../../assets/sons/bagunca_alarmes.mp3'),
-    batidas:           require('../../assets/sons/batidas.mp3'),
-    despertador_am:    require('../../assets/sons/despertador_americano.mp3'),
-    funny_alarme:      require('../../assets/sons/funny_alarme.mp3'),
-    perigo:            require('../../assets/sons/perigo.mp3'),
-    sirene:            require('../../assets/sons/sirene.mp3'),
+    alarme_humano: require('../../assets/sons/Alarme Humano.mp3'),
+    alarme_louco:  require('../../assets/sons/Alarme Louco.mp3'),
+    emergencia:    require('../../assets/sons/Emergencia.mp3'),
+    galinha:       require('../../assets/sons/Galinha.mp3'),
+    perigo:        require('../../assets/sons/Perigo.mp3'),
   };
-  return files[soundId] ?? files['alarm_clock'];
+  return files[soundId] ?? files['galinha'];
 }
