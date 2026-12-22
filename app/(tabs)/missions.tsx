@@ -24,7 +24,7 @@ const MISSION_IMAGES: Record<string, any> = {
   photo:         require('../../assets/icones_recortados_png/08_galo_self.png'),
   write:         require('../../assets/icones_recortados_png/01_tablet_letra_A.png'),
   shake:         require('../../assets/icones_recortados_png/10_celular.png'),
-  bible:         null, // 11_livro_cruz.png nao existe — usa icone fallback
+  bible:         require('../../assets/icones_recortados_png/11_livro_cruz.png'),
   anagram:       require('../../assets/icones_recortados_png/12_blocos_ABC.png'),
   colorsequence: require('../../assets/icones_recortados_png/13_cores.png'),
   ab:            require('../../assets/icones_recortados_png/abdominal.png'),
