@@ -37,7 +37,7 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    SoLoader.init(this, false)
+    SoLoader.init(this, /* nativeExoPackage */ 0)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       load()
     }

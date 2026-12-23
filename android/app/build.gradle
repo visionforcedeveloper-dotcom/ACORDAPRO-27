@@ -130,7 +130,7 @@ android {
     }
     packagingOptions {
         jniLibs {
-            useLegacyPackaging true
+            useLegacyPackaging false
         }
         // Evita conflito de arquivos duplicados do MediaPipe / protobuf
         resources {
