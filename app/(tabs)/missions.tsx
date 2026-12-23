@@ -59,10 +59,17 @@ const MISSIONS: Mission[] = [
   { type: 'ab',            label: 'Abdominal',        desc: '10 repetições'              },
 ];
 
+import { hasAccess } from '../../src/services/trialService';
+
 export default function MissionsScreen() {
   const navigation = useNavigation<Nav>();
 
-  const startMission = (type: string) => {
+  const startMission = async (type: string) => {
+    const access = await hasAccess();
+    if (!access) {
+      navigation.navigate('Paywall' as any);
+      return;
+    }
     navigation.navigate('Mission', { type });
   };
 
