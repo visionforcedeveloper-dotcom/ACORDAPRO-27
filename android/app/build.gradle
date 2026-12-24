@@ -96,13 +96,9 @@ android {
         versionName "4.0.6"
 
         buildConfigField "String", "REACT_NATIVE_RELEASE_LEVEL", "\"${findProperty('reactNativeReleaseLevel') ?: 'stable'}\""
-    }
-    splits {
-        abi {
-            reset()
-            enable true
-            universalApk false
-            include "arm64-v8a"
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a"
         }
     }
     signingConfigs {
