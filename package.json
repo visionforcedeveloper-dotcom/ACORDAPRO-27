@@ -6,7 +6,7 @@
     "start": "expo start --clear --host lan",
     "android": "expo start --android --clear --host lan",
     "ios": "expo start --ios --clear --host lan",
-    "postinstall": "patch-package"
+    "postinstall": "node scripts/postinstall.js"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
