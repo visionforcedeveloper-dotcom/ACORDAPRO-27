@@ -32,7 +32,7 @@
         "NSCameraUsageDescription": "Precisamos da câmera para a missão de foto.",
         "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para mostrar o clima da sua cidade."
       },
-      "buildNumber": "246"
+      "buildNumber": "247"
     },
     "android": {
       "adaptiveIcon": {
@@ -128,10 +128,10 @@
       "expo-font",
       "expo-localization"
     ],
-    "owner": "visionforce6",
+    "owner": "visionforce5",
     "extra": {
       "eas": {
-        "projectId": "a727a5cc-a90d-4884-a275-10790dda77f5"
+        "projectId": "380e4595-b538-4bc1-ac5c-b3777fd3d1ed"
       }
     }
   }
