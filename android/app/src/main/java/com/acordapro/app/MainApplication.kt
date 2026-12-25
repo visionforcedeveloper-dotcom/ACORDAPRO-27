@@ -38,6 +38,17 @@ class MainApplication : Application(), ReactApplication {
   override fun onCreate() {
     super.onCreate()
     SoLoader.init(this, /* nativeExoPackage */ 0)
+
+    // react_featureflagsjni nao existe como lib separada no RN 0.81 —
+    // o codigo JNI esta linkado dentro de libreactnative.so.
+    // Registramos a lib como ja carregada para que o SoLoader nao tente
+    // localiza-la e falhe.
+    try {
+      SoLoader.loadLibrary("reactnative")
+    } catch (e: Throwable) {
+      // ignorar
+    }
+
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       load()
     }
