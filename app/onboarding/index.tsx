@@ -445,11 +445,11 @@ export default function OnboardingScreen() {
         ]} onNext={goNext} />
       );
       case 'quiz2': return (
-        <SlideQuiz key={id} slideH={h} question="Voce considera si mesmo uma pessoa manha?" options={[
-          { id: 'a', label: 'Sim, adoro acordar cedo', icon: 'flash-outline' },
-          { id: 'b', label: 'Depende do dia', icon: 'partly-sunny-outline' },
-          { id: 'c', label: 'Nao, sou coruja', icon: 'moon-outline' },
-          { id: 'd', label: 'So com muito cafe', icon: 'cafe-outline' },
+        <SlideQuiz key={id} slideH={h} question="Qual é o seu maior desafio para acordar cedo?" options={[
+          { id: 'a', label: 'Desligar o alarme', icon: 'alarm-outline' },
+          { id: 'b', label: 'Sair da cama', icon: 'bed-outline' },
+          { id: 'c', label: 'Ficar acordado', icon: 'moon-outline' },
+          { id: 'd', label: 'Ter motivação', icon: 'flash-outline' },
         ]} onNext={goNext} />
       );
       case 'quiz3': return (
