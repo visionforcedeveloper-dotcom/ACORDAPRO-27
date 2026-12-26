@@ -9,6 +9,7 @@ import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
+import com.facebook.react.soloader.OpenSourceMergedSoMapping
 import com.facebook.soloader.SoLoader
 import expo.modules.ApplicationLifecycleDispatcher
 import expo.modules.ReactNativeHostWrapper
@@ -37,18 +38,11 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
-    SoLoader.init(this, /* nativeExoPackage */ 0)
-
-    // react_featureflagsjni nao existe como lib separada no RN 0.81 —
-    // o codigo JNI esta linkado dentro de libreactnative.so.
-    // Registramos a lib como ja carregada para que o SoLoader nao tente
-    // localiza-la e falhe.
-    try {
-      SoLoader.loadLibrary("reactnative")
-    } catch (e: Throwable) {
-      // ignorar
-    }
-
+    // Inicializa o SoLoader COM o OpenSourceMergedSoMapping do RN 0.81.
+    // Sem esse mapeamento, loadLibrary("react_featureflagsjni") falha porque
+    // essa lib esta mesclada dentro de libreactnative.so — o mapeamento
+    // redireciona o nome para "reactnative" automaticamente.
+    SoLoader.init(this, OpenSourceMergedSoMapping)
     if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
       load()
     }
