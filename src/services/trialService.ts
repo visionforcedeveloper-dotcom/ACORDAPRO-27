@@ -55,6 +55,11 @@ export async function getDaysSinceInstall(): Promise<number> {
 export async function isUserPro(): Promise<boolean> {
   if (DEMO_MODE) return true;
   try {
+    // Verificar flag de simulacao (usado no paywall de teste)
+    const mockPro = await AsyncStorage.getItem('@acordapro:is_pro');
+    if (mockPro === 'true') return true;
+  } catch {}
+  try {
     const info = await Purchases.getCustomerInfo();
     const active = info.entitlements.active;
     return (

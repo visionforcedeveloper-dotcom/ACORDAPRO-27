@@ -88,6 +88,28 @@ export default function PaywallScreen() {
     if (!selected) return;
     setPurchasing(true);
     try {
+      // Modo simulado: se for plano mockado (sem RevenueCat real), simula sucesso
+      const isMock = !(selected as any).product?.introPrice !== undefined ||
+                     (selected as any).identifier === 'annual' ||
+                     (selected as any).identifier === 'monthly';
+      const isExpoGo = (() => {
+        try {
+          const Constants = require('expo-constants').default;
+          return Constants.appOwnership === 'expo';
+        } catch { return false; }
+      })();
+
+      if (isExpoGo || isMock) {
+        // Simulacao: salvar como PRO localmente para teste
+        const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+        await AsyncStorage.setItem('@acordapro:is_pro', 'true');
+        trackEvent('subscription_started_mock', { packageId: selected.identifier });
+        Alert.alert('✅ Simulacao', 'Assinatura simulada com sucesso! (modo teste)', [
+          { text: 'OK', onPress: dismiss },
+        ]);
+        return;
+      }
+
       const { customerInfo } = await Purchases.purchasePackage(selected);
       if (customerInfo.entitlements.active[PRO_ENTITLEMENT]) {
         trackEvent('subscription_started', { packageId: selected.identifier });
