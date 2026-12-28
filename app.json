@@ -128,10 +128,10 @@
       "expo-font",
       "expo-localization"
     ],
-    "owner": "visionforce3",
+    "owner": "visionforce2",
     "extra": {
       "eas": {
-        "projectId": "c4b16e0b-87de-4bd0-a946-e2d9a3125626"
+        "projectId": "9d746457-a140-4549-a493-c7262541ccc7"
       }
     }
   }
