@@ -57,27 +57,28 @@ function CompletionScreen({ onDismiss }: { onDismiss: () => void }) {
 
   return (
     <Animated.View style={[cs.container, { opacity }]}>
-      <Animated.Image
-        source={MASCOT_CELEBRATING}
-        style={[cs.mascot, { transform: [{ translateY: mascotY }] }]}
-        resizeMode="contain"
-      />
-      <Animated.View style={[cs.checkCircle, { transform: [{ scale }] }]}>
-        <Ionicons name="checkmark" size={48} color="#fff" />
-      </Animated.View>
-      <AppText style={cs.title}>{t('missions.completed')}</AppText>
-      <AppText style={cs.sub}>Você acordou e venceu mais um desafio!</AppText>
-      <View style={cs.rewardsRow}>
-        <View style={cs.rewardBadge}>
-          <Ionicons name="star" size={16} color="#f59e0b" />
-          <AppText style={cs.rewardText}>+100 XP</AppText>
-        </View>
-        <View style={cs.rewardBadge}>
-          <Ionicons name="flame" size={16} color="#f59e0b" />
-          <AppText style={cs.rewardText}>+1 dia na sequência</AppText>
+      <View style={cs.content}>
+        <Animated.Image
+          source={MASCOT_CELEBRATING}
+          style={[cs.mascot, { transform: [{ translateY: mascotY }] }]}
+          resizeMode="contain"
+        />
+        <Animated.View style={[cs.checkCircle, { transform: [{ scale }] }]}>
+          <Ionicons name="checkmark" size={48} color="#fff" />
+        </Animated.View>
+        <AppText style={cs.title}>{t('missions.completed')}</AppText>
+        <AppText style={cs.sub}>Você acordou e venceu mais um desafio!</AppText>
+        <View style={cs.rewardsRow}>
+          <View style={cs.rewardBadge}>
+            <Ionicons name="star" size={16} color="#f59e0b" />
+            <AppText style={cs.rewardText}>+100 XP</AppText>
+          </View>
+          <View style={cs.rewardBadge}>
+            <Ionicons name="flame" size={16} color="#f59e0b" />
+            <AppText style={cs.rewardText}>+1 dia na sequência</AppText>
+          </View>
         </View>
       </View>
-      <View style={{ flex: 1 }} />
       <TouchableOpacity style={cs.continueBtn} onPress={onDismiss} activeOpacity={0.85}>
         <AppText style={cs.continueBtnText}>Continuar</AppText>
       </TouchableOpacity>
@@ -171,8 +172,13 @@ const s = StyleSheet.create({
 const cs = StyleSheet.create({
   container: {
     flex: 1, backgroundColor: BG,
+    alignItems: 'center', justifyContent: 'space-between',
+    padding: 32, paddingBottom: 48,
+  },
+  content: {
+    flex: 1,
     alignItems: 'center', justifyContent: 'center',
-    padding: 32,
+    width: '100%',
   },
   mascot: { width: 180, height: 180, marginBottom: 24 },
   checkCircle: {
@@ -193,7 +199,6 @@ const cs = StyleSheet.create({
   continueBtn: {
     width: '100%', paddingVertical: 18, borderRadius: 16,
     backgroundColor: '#2563eb', alignItems: 'center',
-    marginBottom: 8,
   },
   continueBtnText: { color: '#fff', fontSize: 18, fontFamily: fonts.bold },
 });
