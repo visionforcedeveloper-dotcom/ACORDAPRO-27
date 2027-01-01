@@ -223,12 +223,16 @@ class AlarmForegroundService : Service() {
      */
     private fun soundIdToFileName(soundId: String): String {
         return when (soundId) {
-            "alarme_humano"  -> "Alarme Humano.mp3"
-            "alarme_louco"   -> "Alarme Louco.mp3"
-            "emergencia"     -> "Emergencia.mp3"
-            "galinha"        -> "Galinha.mp3"
-            "perigo"         -> "Perigo.mp3"
-            else             -> "Galinha.mp3"
+            "alarme_humano"    -> "Alarme Humano.mp3"
+            "alarme_louco"     -> "Alarme Louco.mp3"
+            "banda_de_bateria" -> "Banda de Bateria.mp3"
+            "buzina_engracada" -> "Buzina Engracada.mp3"
+            "emergencia"       -> "Emergencia.mp3"
+            "galinha"          -> "Galinha.mp3"
+            "metraladora"      -> "Metraladora.mp3"
+            "perigo"           -> "Perigo.mp3"
+            "sirene"           -> "Sirene.mp3"
+            else               -> "Galinha.mp3"
         }
     }
 

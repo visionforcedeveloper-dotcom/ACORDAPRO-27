@@ -29,11 +29,15 @@ export { hasIosAlarmModule as hasIosNativeAlarm };
 export type SoundOption = { id: string; label: string; file: any };
 
 export const SOUNDS: SoundOption[] = [
-  { id: 'alarme_humano',   label: 'Alarme Humano',  file: require('../../assets/sons/Alarme Humano.mp3') },
-  { id: 'alarme_louco',    label: 'Alarme Louco',   file: require('../../assets/sons/Alarme Louco.mp3') },
-  { id: 'emergencia',      label: 'Emergência',     file: require('../../assets/sons/Emergencia.mp3') },
-  { id: 'galinha',         label: 'Galinha',        file: require('../../assets/sons/Galinha.mp3') },
-  { id: 'perigo',          label: 'Perigo',         file: require('../../assets/sons/Perigo.mp3') },
+  { id: 'alarme_humano',       label: 'Alarme Humano',    file: require('../../assets/sons/Alarme Humano.mp3') },
+  { id: 'alarme_louco',        label: 'Alarme Louco',     file: require('../../assets/sons/Alarme Louco.mp3') },
+  { id: 'banda_de_bateria',    label: 'Banda de Bateria', file: require('../../assets/sons/Banda de Bateria.mp3') },
+  { id: 'buzina_engracada',    label: 'Buzina Engraçada', file: require('../../assets/sons/Buzina Engracada.mp3') },
+  { id: 'emergencia',          label: 'Emergência',       file: require('../../assets/sons/Emergencia.mp3') },
+  { id: 'galinha',             label: 'Galinha',          file: require('../../assets/sons/Galinha.mp3') },
+  { id: 'metraladora',         label: 'Metraladora',      file: require('../../assets/sons/Metraladora.mp3') },
+  { id: 'perigo',              label: 'Perigo',           file: require('../../assets/sons/Perigo.mp3') },
+  { id: 'sirene',              label: 'Sirene',           file: require('../../assets/sons/Sirene.mp3') },
 ];
 
 export const DEFAULT_SOUND_ID = 'galinha';

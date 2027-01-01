@@ -26,9 +26,13 @@ const STRINGS_FILES = [
 const CAF_SOUNDS = [
   'Alarme-Humano.caf',
   'Alarme-Louco.caf',
+  'Banda-de-Bateria.caf',
+  'Buzina-Engracada.caf',
   'Emergencia.caf',
   'Galinha.caf',
+  'Metraladora.caf',
   'Perigo.caf',
+  'Sirene.caf',
   'silent.caf',
 ];
 

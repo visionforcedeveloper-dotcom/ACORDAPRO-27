@@ -333,19 +333,28 @@ function buildUNContent(alarm: Alarm) {
 function getSoundFile(soundId: string): any {
   if (Platform.OS === 'ios') {
     const files: Record<string, any> = {
-      alarme_humano: require('../../assets/sons/Alarme-Humano.caf'),
-      alarme_louco:  require('../../assets/sons/Alarme-Louco.caf'),
-      emergencia:    require('../../assets/sons/Emergencia.caf'),
-      galinha:       require('../../assets/sons/Galinha.caf'),
-      perigo:        require('../../assets/sons/Perigo.caf'),
+      alarme_humano:    require('../../assets/sons/Alarme-Humano.caf'),
+      alarme_louco:     require('../../assets/sons/Alarme-Louco.caf'),
+      banda_de_bateria: require('../../assets/sons/Banda-de-Bateria.caf'),
+      buzina_engracada: require('../../assets/sons/Buzina-Engracada.caf'),
+      emergencia:       require('../../assets/sons/Emergencia.caf'),
+      galinha:          require('../../assets/sons/Galinha.caf'),
+      metraladora:      require('../../assets/sons/Metraladora.caf'),
+      perigo:           require('../../assets/sons/Perigo.caf'),
+      sirene:           require('../../assets/sons/Sirene.caf'),
     };
     return files[soundId] ?? files['galinha'];
   }
   const files: Record<string, any> = {
-    alarme_humano: require('../../assets/sons/Alarme Humano.mp3'),
-    alarme_louco:  require('../../assets/sons/Alarme Louco.mp3'),
-    emergencia:    require('../../assets/sons/Emergencia.mp3'),
-    galinha:       require('../../assets/sons/Galinha.mp3'),
+    alarme_humano:    require('../../assets/sons/Alarme Humano.mp3'),
+    alarme_louco:     require('../../assets/sons/Alarme Louco.mp3'),
+    banda_de_bateria: require('../../assets/sons/Banda de Bateria.mp3'),
+    buzina_engracada: require('../../assets/sons/Buzina Engracada.mp3'),
+    emergencia:       require('../../assets/sons/Emergencia.mp3'),
+    galinha:          require('../../assets/sons/Galinha.mp3'),
+    metraladora:      require('../../assets/sons/Metraladora.mp3'),
+    perigo:           require('../../assets/sons/Perigo.mp3'),
+    sirene:           require('../../assets/sons/Sirene.mp3'),
     perigo:        require('../../assets/sons/Perigo.mp3'),
   };
   return files[soundId] ?? files['galinha'];

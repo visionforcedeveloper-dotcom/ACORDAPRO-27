@@ -249,12 +249,16 @@ class AcordaProPersistentPlayer: NSObject, AVAudioPlayerDelegate {
 
     func soundFileNameFor(soundId: String) -> String {
         switch soundId {
-        case "alarme_humano":  return "Alarme-Humano.caf"
-        case "alarme_louco":   return "Alarme-Louco.caf"
-        case "emergencia":     return "Emergencia.caf"
-        case "galinha":        return "Galinha.caf"
-        case "perigo":         return "Perigo.caf"
-        default:               return "Galinha.caf"
+        case "alarme_humano":    return "Alarme-Humano.caf"
+        case "alarme_louco":     return "Alarme-Louco.caf"
+        case "banda_de_bateria": return "Banda-de-Bateria.caf"
+        case "buzina_engracada": return "Buzina-Engracada.caf"
+        case "emergencia":       return "Emergencia.caf"
+        case "galinha":          return "Galinha.caf"
+        case "metraladora":      return "Metraladora.caf"
+        case "perigo":           return "Perigo.caf"
+        case "sirene":           return "Sirene.caf"
+        default:                 return "Galinha.caf"
         }
     }
 }
