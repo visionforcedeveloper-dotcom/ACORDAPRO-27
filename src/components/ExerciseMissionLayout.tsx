@@ -198,10 +198,11 @@ function smoothKeypoints(prev: Record<string, PoseKeypoint>, next: PoseKeypoint[
 
 interface Props {
   count: number; total: number; hint: string;
-  stage: 'idle' | 'calibrating' | 'active';
+  stage: 'idle' | 'countdown' | 'calibrating' | 'active';
   calibPct?: number; accent?: string; pose?: PoseName;
   onKeypoints?: (kps: PoseKeypoint[]) => void;
   onStart: () => void; instruction?: string; pulse: Animated.Value;
+  countdown?: number;
 }
 
 // ─── Componente ───────────────────────────────────────────────────────────────
